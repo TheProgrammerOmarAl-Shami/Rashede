@@ -98,8 +98,17 @@ AUD.wireTeacher = root => {
     if(!v) return;
     try { localStorage.setItem(TKEY, v); } catch(e) {}
     msg.textContent = 'جارٍ التحقق…';
-    try { const r = await gh(''); if(!r || !r.permissions || !r.permissions.push) throw new Error('المفتاح لا يملك صلاحية الكتابة'); msg.textContent = 'تمّ ✓'; location.hash = ''; }
-    catch(err) { try { localStorage.removeItem(TKEY); } catch(e) {} msg.textContent = 'المفتاح غير صالح: ' + (err.message || err); }
+    try {
+      const r = await gh('');
+      if(!r) throw new Error('المفتاح لا يرى مستودع Rashede. اختر Rashede في «Only select repositories».');
+      if(r.permissions && r.permissions.push === false) throw new Error('المفتاح بلا صلاحية كتابة. أضف Contents بصلاحية Read and write.');
+      msg.textContent = 'تمّ ✓'; setTimeout(() => location.hash = '', 600);
+    }
+    catch(err) {
+      try { localStorage.removeItem(TKEY); } catch(e) {}
+      const t = String(err.message || err);
+      msg.textContent = /401/.test(t) ? 'المفتاح غير صحيح أو انتهى. انسخه كاملاً من جديد.' : /403/.test(t) ? 'المفتاح بلا صلاحية كافية. أضف Contents بصلاحية Read and write.' : /Failed to fetch|NetworkError|Load failed/i.test(t) ? 'تعذّر الاتصال بـ GitHub. تأكد من الإنترنت (وجرّب بدون VPN).' : t;
+    }
   };
 };
 
