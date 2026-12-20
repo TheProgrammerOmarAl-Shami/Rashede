@@ -94,7 +94,7 @@ AUD.wireTeacher = root => {
   const i = root.querySelector('#tin'), o = root.querySelector('#tout');
   if(o) o.onclick = () => { try { localStorage.removeItem(TKEY); } catch(e) {} location.hash = ''; };
   if(i) i.onclick = async () => {
-    const v = root.querySelector('#tkey').value.trim(), msg = root.querySelector('#tmsg');
+    const v = root.querySelector('#tkey').value.replace(/\s+/g, ''), msg = root.querySelector('#tmsg');
     if(!v) return;
     try { localStorage.setItem(TKEY, v); } catch(e) {}
     msg.textContent = 'جارٍ التحقق…';
