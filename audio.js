@@ -94,7 +94,7 @@ AUD.wireTeacher = root => {
   const i = root.querySelector('#tin'), o = root.querySelector('#tout');
   if(o) o.onclick = () => { try { localStorage.removeItem(TKEY); } catch(e) {} location.hash = ''; };
   if(i) i.onclick = async () => {
-    const v = root.querySelector('#tkey').value.replace(/\s+/g, ''), msg = root.querySelector('#tmsg');
+    const v = root.querySelector('#tkey').value.replace(/[^A-Za-z0-9_]/g, ''), msg = root.querySelector('#tmsg');
     if(!v) return;
     try { localStorage.setItem(TKEY, v); } catch(e) {}
     msg.textContent = 'جارٍ التحقق…';
@@ -107,7 +107,7 @@ AUD.wireTeacher = root => {
     catch(err) {
       try { localStorage.removeItem(TKEY); } catch(e) {}
       const t = String(err.message || err);
-      msg.textContent = /401/.test(t) ? 'المفتاح غير صحيح أو انتهى. انسخه كاملاً من جديد.' : /403/.test(t) ? 'المفتاح بلا صلاحية كافية. أضف Contents بصلاحية Read and write.' : /Failed to fetch|NetworkError|Load failed/i.test(t) ? 'تعذّر الاتصال بـ GitHub. تأكد من الإنترنت (وجرّب بدون VPN).' : t;
+      msg.textContent = /401/.test(t) ? 'المفتاح غير صحيح أو انتهى. انسخه كاملاً من جديد.' : /403/.test(t) ? 'المفتاح بلا صلاحية كافية. أضف Contents بصلاحية Read and write.' : /Failed to fetch|NetworkError|Load failed/i.test(t) ? 'تعذّر الاتصال بـ GitHub (' + t + '). جرّب مع تشغيل VPN أو من متصفح Chrome مباشرة.' : t;
     }
   };
 };
