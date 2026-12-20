@@ -13,7 +13,7 @@ AUD.play = (w, m='d') => { const u = AUD.url(w, m); if(!u) return; try { if(AUD_
 
 // ===== GitHub =====
 const gh = async (path, opt={}) => {
-  const r = await fetch(`https://api.github.com/repos/${REPO.owner}/${REPO.repo}/${path}`, {...opt, headers: {'Authorization': 'Bearer ' + AUD.token(), 'Accept': 'application/vnd.github+json', ...(opt.headers||{})}});
+  const r = await fetch(`https://api.github.com/repos/${REPO.owner}/${REPO.repo}${path ? '/' + path : ''}`, {...opt, headers: {'Authorization': 'Bearer ' + AUD.token(), 'Accept': 'application/vnd.github+json', ...(opt.headers||{})}});
   if(!r.ok && r.status !== 404) throw new Error('GitHub ' + r.status);
   return r.status === 404 ? null : r.json();
 };
@@ -97,7 +97,7 @@ AUD.wireTeacher = root => {
     const v = root.querySelector('#tkey').value.replace(/[^A-Za-z0-9_]/g, ''), msg = root.querySelector('#tmsg');
     if(!v) return;
     try { localStorage.setItem(TKEY, v); } catch(e) {}
-    msg.textContent = 'جارٍ التحقق…';
+    msg.textContent = 'جارٍ التحقق… (نسخة 3)';
     try {
       const r = await gh('');
       if(!r) throw new Error('المفتاح لا يرى مستودع Rashede. اختر Rashede في «Only select repositories».');
@@ -106,7 +106,12 @@ AUD.wireTeacher = root => {
     }
     catch(err) {
       try { localStorage.removeItem(TKEY); } catch(e) {}
-      const t = String(err.message || err);
+      let t = String(err.message || err);
+      if(/Failed to fetch|NetworkError|Load failed/i.test(t)){
+        let z = 'لا';
+        try { const q = await fetch('https://api.github.com/zen', {cache:'no-store'}); z = q.ok ? 'نعم' : String(q.status); } catch(e2) {}
+        t += ' — اتصال GitHub بدون مفتاح: ' + z;
+      }
       msg.textContent = /401/.test(t) ? 'المفتاح غير صحيح أو انتهى. انسخه كاملاً من جديد.' : /403/.test(t) ? 'المفتاح بلا صلاحية كافية. أضف Contents بصلاحية Read and write.' : /Failed to fetch|NetworkError|Load failed/i.test(t) ? 'تعذّر الاتصال بـ GitHub (' + t + '). جرّب مع تشغيل VPN أو من متصفح Chrome مباشرة.' : t;
     }
   };
