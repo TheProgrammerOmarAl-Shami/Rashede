@@ -180,7 +180,7 @@ function audioBar(w, modes){
     if(!has && !rec) return '';
     return `<div class="aud" data-aw="${esc(clean(w))}" data-m="${m}" data-ms="${modes.join('')}">
       ${has?`<button class="btn sun" data-act="play">🔊 اسمع الأستاذ${lab?' '+lab:''}</button>`:`<span class="alab">${lab?'قراءة '+lab:'صوتك'}:</span>`}
-      ${rec?(AUD.mic?`<button class="btn ghost rec" data-act="rec">🎙️ ${has?'أعد التسجيل':'سجّل'}</button>`:`<label class="btn ghost rec">🎙️ ${has?'أعد التسجيل':'سجّل'}<input type="file" accept="audio/*" capture hidden></label>`)${has?`<button class="btn ghost" data-act="del">احذف</button>`:''}<span class="ast"></span>`:''}
+      ${rec ? (AUD.mic ? `<button class="btn ghost rec" data-act="rec">🎙️ ${has?'أعد التسجيل':'سجّل'}</button>` : `<label class="btn ghost rec">🎙️ ${has?'أعد التسجيل':'سجّل'}<input type="file" accept="audio/*" capture hidden></label>`) + (has?`<button class="btn ghost" data-act="del">احذف</button>`:'') + `<span class="ast"></span>` : ''}
     </div>`;
   }).join('');
   return rows ? `<div class="auds">${rows}</div>` : '';
