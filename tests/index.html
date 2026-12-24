@@ -6,6 +6,11 @@
 <meta name="claude:search" content="Arabic scoring sheet for oral reading tests based on Al-Qaida Ar-Rashidiya. The examiner picks a student and one of 20 forms, or a form they add, taps red minus buttons beside each of the ten lines to deduct marks by mistake type, and watches a live score out of 100. It keeps results, lets mistake types and grade bands be edited, and makes a downloadable certificate, with a designer for its template, texts, fonts, colours, logo and layout. Each word sits in its own box. Fonts, colours, box shapes, layout and button texts can be changed inside the page.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Reem+Kufi:wght@400;700&family=Cairo:wght@400;700&family=Scheherazade+New:wght@500;700&display=swap">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#1b3a8c">
+<script>window.RASHIDI_WEB=1;if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(console.error)</script>
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0d1530);--ink:light-dark(#141a33,#eef1fb);--soft:light-dark(#586080,#a9b3d6);--line:light-dark(#d5daea,#2c3866);--field:light-dark(#fff,#16204a);--lapis:light-dark(#1b3a8c,#1a2f78);--on:#fff;--turq:#7fe0d8;--red:light-dark(#c8331f,#ff8a73);--redbg:light-dark(#fdeae6,#46201f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -14,6 +19,7 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--uf,"IBM Plex Sans Arabic"),Tahoma,sans-serif}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--field);padding:6px 16px;font-weight:500}
+a.btn{display:inline-flex;align-items:center;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--field);color:var(--ink);padding:6px 16px;font-weight:500;text-decoration:none}
 button:disabled{opacity:.45;cursor:default}
 :focus-visible{outline:3px solid #2bb3aa;outline-offset:2px}
 input,select,textarea{min-height:44px;width:100%;border:1.5px solid var(--line);border-radius:10px;background:var(--field);padding:8px 12px}
@@ -55,7 +61,7 @@ ol{list-style:none;margin:0;padding:0}
 .q{display:grid;grid-template-columns:44px minmax(0,1fr) minmax(0,300px);gap:10px 16px;align-items:center;padding:14px;background:var(--field);border:1.5px solid var(--line);border-radius:var(--r,14px)}
 .num{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--lapis);color:var(--on);font-weight:700}
 .words{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:8px;font:700 var(--ws,32px)/1.7 var(--wf,"Scheherazade New"),"Traditional Arabic",serif}
-.words span{display:grid;place-items:center;text-align:center;min-height:68px;padding:2px 6px 6px;border-radius:calc(var(--r,14px)*.7);border:1.5px solid color-mix(in srgb,var(--lapis) 38%,var(--field));background:color-mix(in srgb,var(--lapis) 5%,var(--field))}
+.words span{display:grid;place-items:center;text-align:center;min-height:68px;padding:2px 6px 6px;border-radius:calc(var(--r,14px)*.7);border:1.5px solid var(--line);border-color:color-mix(in srgb,var(--lapis) 38%,var(--field));background:color-mix(in srgb,var(--lapis) 5%,var(--field))}
 [data-box=line] .words span{background:none;border-color:var(--ink)}
 [data-box=main] .words span{background:var(--lapis);color:var(--on);border-color:var(--lapis)}
 [data-box=accent] .words span{background:color-mix(in srgb,var(--acc,#7fe0d8) 32%,var(--field));border-color:var(--acc,#7fe0d8)}
@@ -93,7 +99,7 @@ input[type=color]{padding:4px;cursor:pointer}
 .eq .num{width:34px;height:34px;margin-top:9px}
 .bx{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .bx input{height:52px;padding:0 10px;font:700 24px/2 var(--wf,"Scheherazade New"),"Traditional Arabic",serif;border-radius:calc(var(--r,14px)*.7)}
-.b1{display:flex;max-width:100%;border:1.5px solid color-mix(in srgb,var(--lapis) 38%,var(--field));background:color-mix(in srgb,var(--lapis) 5%,var(--field));border-radius:calc(var(--r,14px)*.7)}
+.b1{display:flex;max-width:100%;border:1.5px solid var(--line);border-color:color-mix(in srgb,var(--lapis) 38%,var(--field));background:color-mix(in srgb,var(--lapis) 5%,var(--field));border-radius:calc(var(--r,14px)*.7)}
 .b1 input{border:0;background:none;width:auto;field-sizing:content;min-width:64px;max-width:100%;text-align:center}
 .b1 button{border:0;background:none;color:var(--red);padding:0 12px;min-width:40px}
 .nw{display:flex;gap:6px;flex:1 1 230px}
@@ -197,7 +203,7 @@ dialog img{display:block;width:100%;height:auto;margin-bottom:14px;border:1px so
 
 <section id="v-setup" hidden><div class="wrap">
  <h2>التخصيص</h2>
- <div class="seg" id="seg"><button data-g="look">شكل الموقع</button><button data-g="marks">الأخطاء والتقديرات</button><button data-g="studs">الطلاب</button><button data-g="words">الكلمات</button></div>
+ <div class="seg" id="seg"><button data-g="look">شكل الموقع</button><button data-g="marks">الأخطاء والتقديرات</button><button data-g="studs">الطلاب</button><button data-g="words">الكلمات</button><button data-g="data">التثبيت ونقل البيانات</button></div>
  <div data-panel="look"><p class="muted" style="margin-bottom:8px">هكذا سيظهر السؤال:</p><div id="demo" inert></div></div>
  <div class="cols" data-panel="look"><div>
   <div class="set"><h3>الخطوط والمربعات</h3>
@@ -239,6 +245,14 @@ dialog img{display:block;width:100%;height:auto;margin-bottom:14px;border:1px so
    <div id="fRows" class="ed"></div>
    <div class="row"><button id="qAdd">إضافة سؤال</button><button id="qDel">حذف آخر سؤال</button></div>
    <div class="row"><button id="fNew" class="go">إضافة نموذج جديد</button><button id="fReset" class="del">استرجاع النص الأصلي</button></div></div>
+ </div>
+ <div data-panel="data">
+  <div class="set" id="inst"><h3>تثبيت التطبيق</h3><p id="instTxt"></p><div class="row"><button id="instBtn" class="go">تثبيت على هذا الجهاز</button><a id="apk" class="btn" href="rashidi.apk" download>تنزيل تطبيق أندرويد (APK)</a></div></div>
+  <div class="set"><h3>نقل البيانات إلى جهاز آخر</h3>
+   <p>احفظ ملفًا فيه الطلاب والنتائج والنماذج والتصاميم، ثم افتحه من هذه الصفحة نفسها على الجهاز الآخر.</p>
+   <div class="row"><button id="bkSave">حفظ نسخة من البيانات</button></div>
+   <label for="bkFile">فتح نسخة محفوظة<input id="bkFile" type="file" accept=".json,application/json,text/plain"></label>
+   <p class="muted">يُضاف الطلاب والنتائج إلى الموجود هنا ولا يُحذف شيء، أما الإعدادات والتصاميم فتؤخذ من الملف. الملف فيه أسماء الطلاب، فلا ترسله إلا لمن تثق به.</p></div>
  </div>
  <p class="muted" id="status"></p>
 </div></section>
@@ -478,6 +492,7 @@ const legible=(c,bg,min)=>{const to=onOf(bg);for(let t=0;t<1;t+=.1){const x=mix(
 const okHex=o=>o&&['main','accent','minus','bg'].every(k=>/^#[0-9a-f]{6}$/i.test(o[k]));
 function paint(o){
   const st=document.documentElement.style,set=(k,v)=>v?st.setProperty(k,v):st.removeProperty(k);
+  if(!okHex(o)&&!CSS.supports('color','light-dark(#fff,#000)'))o=C0;
   if(!okHex(o)){for(const k of['--lapis','--on','--turq','--red','--redbg','--bg','--ink','--soft','--line','--field','--failc','color-scheme'])set(k);return}
   const on=onOf(o.main),ink=onOf(o.bg),dark=ink==='#ffffff',field=dark?mix(o.bg,'#ffffff',.07):mix(o.bg,'#ffffff',.6),rb=mix(field,o.minus,.13);
   set('--lapis',o.main);set('--on',on);set('--turq',legible(o.accent,o.main,3.5));set('--failc',legible('#ffc2b5',o.main,3.5));
@@ -519,8 +534,11 @@ async function flush(){
       try{while(pend.has(key)){
         const v=pend.get(key),ref=db.doc(mode.base+'/'+key);
         if(v)await ref.set(JSON.parse(JSON.stringify(v)));else await ref.delete();
-        if(pend.get(key)===v)pend.delete(key);
-      }}catch(e){console.error(e);const again=/unavailable|exhausted/.test(e?.code);if(!again)pend.delete(key);toast(again?'لم يُحفظ آخر تعديل، ستُعاد المحاولة':'تعذّر حفظ آخر تعديل');if(again)setTimeout(flush,8000)}
+        mode.saved=true;if(pend.get(key)===v)pend.delete(key);
+      }}catch(e){console.error(e);const again=/unavailable|exhausted/.test(e?.code);
+        if(mode.kind==='local')return;
+        if(e?.code==='invalid_argument'&&!mode.saved&&!mode.had){try{localStorage.setItem(LS+':local','1')}catch{}return local('لا يمكن الحفظ في حسابك من هنا، فالبيانات محفوظة على هذا الجهاز فقط.')}
+        if(!again)pend.delete(key);toast(again?'لم يُحفظ آخر تعديل، ستُعاد المحاولة':'تعذّر حفظ آخر تعديل');if(again)setTimeout(flush,8000)}
       finally{busy.delete(key)}
     })();
   }
@@ -534,10 +552,12 @@ async function connect(){
   $('status').textContent='جارٍ الاتصال بمكان الحفظ…';
   const [d,u]=await Promise.all([claude.use('db'),claude.use('user')]);
   const id=d&&u&&await u.id();
-  if(!id)return local('لم يتوفر الحفظ في حسابك، فالبيانات محفوظة على هذا الجهاز فقط.');
+  let only=false;try{only=!!localStorage.getItem(LS+':local')}catch{}
+  if(!id||only||await u.can?.('data.write')===false)return local('لم يتوفر الحفظ في حسابك، فالبيانات محفوظة على هذا الجهاز فقط.');
   db=d;mode.base='data/users/'+id+'/lists';mode.kind='cloud';flush();
   const seen=new Set(),late=setTimeout(()=>{$('status').textContent='لم تصل البيانات المحفوظة بعد.';toast('لم تصل البيانات المحفوظة بعد، تأكد من الإنترنت')},10000);
   for(const k in D)db.collection(mode.base+'/'+k).onSnapshot(s=>{
+    if(mode.kind!=='cloud')return;if(s.docs.some(x=>!x.metadata?.hasPendingWrites)&&!pend.size)mode.had=true;
     const n={};s.docs.forEach(x=>n[x.id]=JSON.parse(JSON.stringify(x.data())));
     for(const [key,v] of pend){const [kk,i]=key.split('/');if(kk===k){if(v)n[i]=v;else delete n[i]}}
     D[k]=n;
@@ -828,16 +848,53 @@ async function openCert(id){
   certCv=await drawCert(e);$('certImg').src=certCv.toDataURL('image/png');
   $('certImg').alt=`شهادة ${nameOf(e)}: ${score(e)} من 100، ${tx(gr(e))}`;
   dl=window.claude?.use?await Promise.race([claude.use('downloads'),new Promise(r=>setTimeout(r,2500))]):null;
-  const ok=dl||!window.claude?.use;$('save').hidden=!ok;
+  const ok=dl||window.RashidiApp||!window.claude?.use;$('save').hidden=!ok;
   $('certNote').textContent=ok?'تُحفظ الشهادة صورةً جاهزة للطباعة على ورق A4 بالعرض.':'لحفظ الشهادة، اضغط مطولًا على الصورة أو انقر عليها بالزر الأيمن ثم احفظها.';
   if(!$('cert').open)$('cert').showModal();
 }
 $('cPh').onchange=ev=>{const e={...D.exams[certId],phrase:ev.target.value};put('exams',e.id,e);if(cur.id===e.id)cur.phrase=e.phrase;openCert(e.id)};
-$('save').onclick=()=>certCv.toBlob(async b=>{
-  const filename='شهادة '+nameOf(D.exams[certId]).replace(/[\\/:*?"<>|]/g,' ')+'.png';
-  if(dl){try{await dl.save({filename,data:b})}catch(e){console.error(e);toast('لم تُنزَّل الشهادة')}return}
-  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
-},'image/png');
+async function saveFile(filename,blob){
+  const app=window.RashidiApp;
+  if(app){const u=await new Promise((ok,no)=>{const f=new FileReader();f.onload=()=>ok(f.result);f.onerror=no;f.readAsDataURL(blob)});app.save(filename,blob.type.split(';')[0],u.slice(u.indexOf(',')+1));return true}
+  if(window.claude?.use){dl=dl||await Promise.race([claude.use('downloads'),new Promise(r=>setTimeout(r,2500))]);if(!dl){toast('الحفظ غير متاح هنا');return false}
+    try{await dl.save({filename,data:blob});return true}catch(e){console.error(e);toast('لم يُحفظ الملف');return false}}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);return true;
+}
+$('save').onclick=()=>certCv.toBlob(b=>saveFile('شهادة '+nameOf(D.exams[certId]).replace(/[\\/:*?"<>|]/g,' ')+'.png',b),'image/png');
+
+/* ---- backup: move data between devices ---- */
+$('bkSave').onclick=()=>{if(!mode.conf)return toast('انتظر حتى تصل بياناتك المحفوظة');
+  saveFile('بيانات اختبارات الرشيدي '+dateOf(Date.now()).replace(/\//g,'-')+'.json',new Blob([JSON.stringify({app:'rashidi',v:1,data:D})],{type:'application/json'}))};
+function restore(j){
+  if(j?.app!=='rashidi'||typeof j.data!=='object'||!j.data)throw Error('format');
+  const obj=x=>x&&typeof x==='object'&&!Array.isArray(x)?Object.entries(x).filter(([k,v])=>/^[\w-]{1,60}$/.test(k)&&v&&typeof v==='object'):[];
+  const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b),map={};let ns=0,ne=0;
+  for(const[k,v]of obj(j.data.forms)){if(!/^\d{1,4}$/.test(k)||!Array.isArray(v.rows))continue;
+    const f={rows:v.rows.filter(Array.isArray).map(l=>l.map(String))};if(v.n)f.n=String(v.n);
+    let key=k;if(D.forms[k]&&!same([D.forms[k].rows,D.forms[k].n],[f.rows,f.n])&&k>FORMS.length){const twin=Object.keys(D.forms).find(i=>same([D.forms[i].rows,D.forms[i].n],[f.rows,f.n]));key=twin||nextKey();map[k]=key}put('forms',key,f)}
+  for(const[k,v]of obj(j.data.students))if(v.n){if(!D.students[k])ns++;put('students',k,{n:String(v.n)})}
+  for(const[k,v]of obj(j.data.exams))if(Array.isArray(v.errs)){if(D.exams[k])continue;ne++;
+    put('exams',k,{...v,id:k,form:map[v.form]||String(v.form),at:+v.at||Date.now(),errs:v.errs.map(e=>({q:+e.q||0,t:String(e.t),n:String(e.n),v:+e.v||0}))})}
+  const m=j.data.conf?.main,ok=m&&(!m.types||Array.isArray(m.types)&&m.types.length&&m.types.every(t=>t.id&&t.n&&t.v>0))&&(!m.bands||m.bands.length===3&&m.bands.every(Number.isFinite));
+  if(ok)put('conf','main',m);if(j.data.conf?.logo?.src)put('conf','logo',{src:String(j.data.conf.logo.src)});
+  return[ns,ne];
+}
+$('bkFile').onchange=async ev=>{const f=ev.target.files[0];ev.target.value='';if(!f)return;if(!mode.conf)return toast('انتظر حتى تصل بياناتك المحفوظة');
+  try{const[a,b]=restore(JSON.parse(await f.text()));renderAll();renderSetup(true);toast(`تمت الإضافة. طلاب جدد: ${a}، نتائج جديدة: ${b}`)}catch(e){console.error(e);toast('هذا الملف ليس نسخة من بيانات الموقع')}};
+
+/* ---- install ---- */
+let inst=null;
+async function setupInstall(){
+  const t=$('instTxt'),b=$('instBtn'),web=!!window.RASHIDI_WEB,alone=matchMedia('(display-mode: standalone)').matches;
+  $('apk').hidden=!web;b.hidden=true;
+  if(window.RashidiApp)return $('inst').hidden=true;
+  if(web){t.textContent=alone?'التطبيق مثبّت على هذا الجهاز.':'على الحاسوب: من متصفح كروم أو إيدج اضغط زر التثبيت، فيصير للموقع أيقونة ونافذة خاصة. على هاتف أندرويد: نزّل ملف APK وافتحه.';
+    addEventListener('beforeinstallprompt',e=>{e.preventDefault();inst=()=>e.prompt();b.hidden=false});addEventListener('appinstalled',()=>{b.hidden=true;t.textContent='تم التثبيت. ستجد التطبيق بين برامج جهازك.'});return}
+  t.textContent='على الحاسوب: من كروم افتح القائمة ⋮ ثم «البث والحفظ والمشاركة» ثم «إنشاء اختصار»، فتصير للموقع أيقونة على سطح المكتب.';
+  if(window.claude?.use){const d=await claude.use('desktop');if(d?.install&&await d.install.state()==='available'){inst=()=>d.install.request();b.hidden=false}}
+}
+$('instBtn').onclick=async()=>{try{await inst?.()}catch(e){console.error(e);toast('لم يكتمل التثبيت')}};
+setupInstall().catch(e=>console.error(e));
 
 /* ---- events ---- */
 $('rows').onclick=ev=>{
