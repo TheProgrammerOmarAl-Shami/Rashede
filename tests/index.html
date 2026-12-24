@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>اختبارات الرشيدي</title>
+<meta name="claude:search" content="Arabic scoring sheet for oral reading tests based on Al-Qaida Ar-Rashidiya. The examiner picks a student and one of 20 forms, taps red minus buttons beside each of the ten lines to deduct marks by mistake type, and watches a live score out of 100. It keeps results, lets mistake types and grade bands be edited, and makes a downloadable certificate. Deep lapis score band, white page, vermilion minus buttons.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Scheherazade+New:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1530);--ink:light-dark(#141a33,#eef1fb);--soft:light-dark(#586080,#a9b3d6);--line:light-dark(#d5daea,#2c3866);--field:light-dark(#fff,#16204a);--lapis:light-dark(#1b3a8c,#1a2f78);--on:#fff;--turq:#7fe0d8;--red:light-dark(#c8331f,#ff8a73);--redbg:light-dark(#fdeae6,#46201f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans Arabic",Tahoma,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--field);padding:6px 16px;font-weight:500}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid #2bb3aa;outline-offset:2px}
+input,select,textarea{min-height:44px;width:100%;border:1.5px solid var(--line);border-radius:10px;background:var(--field);padding:8px 12px}
+label{display:grid;gap:4px;font-size:14px;font-weight:500}
+h1,h2,h3,p{margin:0}
+h2{font-size:26px;line-height:1.25}
+h3{font-size:19px}
+.wrap{max-width:1160px;margin:auto;padding-inline:max(16px,3vw)}
+.go{background:var(--lapis);border-color:var(--lapis);color:var(--on)}
+.del{color:var(--red)}
+.muted{color:var(--soft);font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+.top{background:var(--lapis);color:var(--on)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 24px;padding-block:12px}
+.bar h1{font:700 30px/1.3 "Scheherazade New",serif}
+nav{display:flex;gap:4px;margin-inline-start:auto}
+nav a{color:var(--on);text-decoration:none;padding:10px 14px;border-radius:10px;font-weight:500}
+nav a[aria-current]{background:var(--on);color:var(--lapis)}
+
+.board{position:sticky;top:0;z-index:5;background:var(--lapis);color:var(--on);padding-block:4px 14px}
+.board .wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) auto auto;gap:12px 18px;align-items:end}
+.board select{background:#fff;color:#141a33;border-color:#fff}
+.score{display:flex;align-items:center;gap:14px;line-height:1}
+.score b{font-size:60px;font-weight:700;font-variant-numeric:tabular-nums;min-width:1.9em;text-align:center;direction:ltr}
+.score span{display:grid;gap:7px;font-size:15px}
+.score strong{font-size:21px;color:var(--turq)}
+.score.fail strong{color:var(--failc,#ffc2b5)}
+.board .acts{display:flex;gap:8px}
+.board .acts button{border-color:var(--on);background:transparent;color:var(--on)}
+.board .acts .fin{background:var(--on);color:var(--lapis)}
+
+ol{list-style:none;margin:0;padding:0}
+#rows{padding-block:8px 20px}
+#rows>li{display:grid;grid-template-columns:44px minmax(0,1fr) minmax(0,440px);gap:6px 18px;align-items:center;padding-block:14px;border-bottom:1.5px solid var(--line)}
+.num{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--lapis);color:var(--on);font-weight:700}
+.words{font:700 34px/1.75 "Scheherazade New","Traditional Arabic",serif;display:flex;flex-wrap:wrap;gap:0 34px}
+.minus{display:grid;grid-template-columns:repeat(auto-fit,minmax(98px,1fr));gap:8px}
+.minus button{border-color:var(--red);color:var(--red);background:var(--field);padding:6px 8px;display:flex;align-items:center;justify-content:center;gap:6px;line-height:1.25;touch-action:manipulation}
+.minus button.on{background:var(--redbg)}
+.minus i{font-style:normal;font-weight:700;font-size:22px;line-height:1}
+.errs{grid-column:2/-1;display:flex;flex-wrap:wrap;gap:8px}
+.errs:empty{display:none}
+.errs button{border:0;background:var(--redbg);color:var(--red);font-size:14px;padding:4px 12px}
+
+section{padding-block:28px 80px}
+section>.wrap{display:grid;gap:18px}
+.list>li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 18px;align-items:center;padding-block:12px;border-bottom:1.5px solid var(--line)}
+.list b{font-size:18px}
+.list .pt{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums}
+.set{display:grid;gap:12px;padding-block:8px 26px;border-bottom:1.5px solid var(--line)}
+.set:last-child{border:0}
+input[type=color]{padding:4px;cursor:pointer}
+.pals{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:8px}
+.pals button{display:flex;align-items:center;gap:8px;padding:6px 10px}
+.pals i{flex:none;width:26px;height:26px;border-radius:50%;border:5px solid}
+.pals button[aria-pressed=true]{border-color:var(--ink)}
+.four{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.type{display:grid;grid-template-columns:minmax(0,1fr) 100px auto;gap:8px;align-items:end;margin-bottom:8px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#fRows{display:grid;gap:8px}
+#fRows input{height:60px;padding-block:0;font:500 22px/2.4 "Scheherazade New",serif}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;align-items:start}
+
+dialog{border:0;border-radius:16px;padding:18px;width:min(940px,calc(100vw - 24px));max-height:94vh;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:#0a1130c0}
+dialog img{display:block;width:100%;height:auto;margin-bottom:14px;border:1px solid var(--line)}
+#toast{position:fixed;inset-inline:16px;bottom:18px;margin:auto;width:fit-content;max-width:calc(100vw - 32px);background:#141a33;color:#fff;border:1px solid #5a679c;border-radius:12px;padding:8px 18px;display:flex;gap:14px;align-items:center;z-index:9}
+#toast button{background:none;border:0;color:var(--turq);padding-inline:6px}
+@media(max-width:900px){
+ .board .wrap{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:8px 12px}
+ .score b{font-size:46px}
+ #rows>li{grid-template-columns:40px minmax(0,1fr)}
+ .minus,.errs{grid-column:1/-1}
+ .cols{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:520px){
+ .bar{padding-block:6px}
+ .bar h1{font-size:25px}
+ nav{margin:0;width:100%}nav a{flex:1;text-align:center;padding:8px 4px}
+ .board{padding-bottom:8px}
+ .board label span{display:none}
+ .score{gap:8px}.score b{font-size:38px}.score strong{font-size:17px}.score span{font-size:13px;gap:4px}
+ .board .acts{justify-content:end;gap:6px}.board .acts button{padding:6px 10px}
+ .words{font-size:29px;gap:0 22px}
+ .minus{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .list>li{grid-template-columns:minmax(0,1fr) auto}.list .row{grid-column:1/-1}
+ .three{gap:8px}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap bar"><h1>اختبارات القاعدة الرشيدية</h1>
+<nav><a href="#exam">الاختبار</a><a href="#results">النتائج</a><a href="#setup">التخصيص</a></nav></div></header>
+
+<main id="v-exam">
+ <div class="board"><div class="wrap">
+  <label for="stu"><span>الطالب</span><select id="stu" aria-label="الطالب"></select></label>
+  <label for="form"><span>النموذج</span><select id="form" aria-label="النموذج"></select></label>
+  <div class="score" id="score" aria-live="polite"><b id="pts">100</b><span>من 100<strong id="grade"></strong></span></div>
+  <div class="acts"><button id="undo">تراجع</button><button id="fin" class="fin">إنهاء</button></div>
+ </div></div>
+ <ol id="rows" class="wrap"></ol>
+ <div class="wrap" style="padding-bottom:90px"><button id="editWords">تعديل كلمات هذا النموذج</button></div>
+</main>
+
+<section id="v-results" hidden><div class="wrap">
+ <h2>نتائج الطلاب</h2>
+ <label for="filter">عرض نتائج<select id="filter"></select></label>
+ <ol id="list" class="list"></ol>
+</div></section>
+
+<section id="v-setup" hidden><div class="wrap">
+ <h2>التخصيص</h2>
+ <div class="cols"><div>
+  <div class="set"><h3>أنواع الناقص</h3><p class="muted">غيّر اسم الخطأ أو عدد العلامات التي ينقصها. يسري التعديل على الاختبار المفتوح، ولا يغيّر النتائج المحفوظة.</p>
+   <div id="types"></div><div class="row"><button id="addType">إضافة نوع</button></div></div>
+  <div class="set"><h3>التقديرات</h3><div class="three">
+   <label for="b0">ممتاز فوق<input id="b0" type="number" inputmode="decimal"></label>
+   <label for="b1">جيد جدًا فوق<input id="b1" type="number" inputmode="decimal"></label>
+   <label for="b2">راسب تحت<input id="b2" type="number" inputmode="decimal"></label></div>
+   <p class="muted">ما بين «راسب» و«جيد جدًا» تقديره جيد.</p></div>
+  <div class="set"><h3>ألوان الموقع والشهادة</h3><div class="pals" id="pals"></div>
+   <div class="four"><label for="c-main">اللون الرئيسي<input id="c-main" type="color"></label>
+   <label for="c-accent">لون الزخرفة والتقدير<input id="c-accent" type="color"></label>
+   <label for="c-minus">لون إشارة الناقص<input id="c-minus" type="color"></label>
+   <label for="c-bg">خلفية الصفحة<input id="c-bg" type="color"></label></div>
+   <div class="row"><button id="cReset">الألوان الأصلية</button></div></div>
+  <div class="set"><h3>بيانات الشهادة</h3>
+   <label for="phSel">العبارة الإيمانية<select id="phSel"></select></label>
+   <label for="phrase" id="phBox">اكتب عبارتك<input id="phrase" maxlength="130"></label>
+   <label for="place">اسم الحلقة أو المركز<input id="place"></label>
+   <label for="teacher">اسم المعلم<input id="teacher"></label></div>
+ </div><div>
+  <div class="set"><h3>الطلاب</h3>
+   <label for="names">أضف طالبًا، أو عدة طلاب كل اسم في سطر<textarea id="names" rows="3"></textarea></label>
+   <div class="row"><button id="addStu" class="go">إضافة</button></div><div id="students"></div></div>
+  <div class="set"><h3 id="wordsH">كلمات النماذج</h3>
+   <label for="fSel">النموذج<select id="fSel"></select></label>
+   <p class="muted">عدّل أي كلمة في مكانها، ويُحفظ التعديل عندما تخرج من الخانة. افصل بين الكلمات بعلامة |</p>
+   <div id="fRows"></div>
+   <div class="row"><button id="fNew">إضافة نموذج جديد</button><button id="fReset" class="del">استرجاع النص الأصلي</button></div></div>
+ </div></div>
+ <p class="muted" id="status"></p>
+</div></section>
+
+<dialog id="stuDlg" aria-label="إضافة طالب"><form id="stuForm" style="display:grid;gap:14px"><h3>إضافة طالب</h3>
+ <label for="oneName">اسم الطالب<input id="oneName" autocomplete="off"></label>
+ <div class="row"><button class="go">إضافة</button><button type="button" data-close>إلغاء</button></div></form></dialog>
+<dialog id="cert" aria-label="شهادة الطالب"><img id="certImg" alt=""><label for="cPh" style="margin-bottom:14px">العبارة على هذه الشهادة<select id="cPh"></select></label><div class="row">
+ <button id="save" class="go">تنزيل الشهادة</button><button id="next">اختبار جديد</button><button data-close>إغلاق</button></div>
+ <p class="muted" id="certNote" style="margin-top:10px"></p></dialog>
+<div id="toast" role="status" hidden></div>
+
+<script>
+{
+const FORMS=[
+[["كَتَبَ", "فَهِمَ", "حَسُنَ", "سَمِعَ"],
+["اِقْرَأْ", "يَكْتُبُ", "زَيْدٌ", "خُذْهُ"],
+["دَعَا", "يَسِيرُ", "نُورُهَا", "رَمَى"],
+["الْقَمَرُ", "الشَّمْسُ", "الصَّلَاةُ", "الْكِتَابُ"],
+["يُعَلِّمُ", "حَبَّ", "يَتَفَكَّرُ", "مُعَظَّمٌ"],
+["عِلْماً", "كَرِيمٌ", "رَحِيمٍ", "صَادِقاً"],
+["لَمْ يَكْذِبْ فِي قَوْلِهِ", "يُكْرَمُ الضَّيْفُ"],
+["الْمُسْلِمُ يُحِبُّ الْخَيْرَ", "أَقْرَأُ قُرْآناً كَرِيماً"],
+["الْعِلْمُ يَرْفَعُ صَاحِبَهُ", "بِخُلُقٍ حَسَنٍ"],
+["وَمَا تَوْفِيقِي إِلَّا بِاللهِ الْعَلِيِّ الْعَظِيمِ"]],
+[["شَرِبَ", "عَلِمَ", "كَرُمَ", "وَقَفَ"],
+["اِجْلِسْ", "يَشْرَحُ", "بَيْتٌ", "قُلْهُ"],
+["سَعَى", "يَقُولُ", "فِيهَا", "بَنَى"],
+["الْحَقُّ", "النُّورُ", "الزَّكَاةُ", "الْبَيْتُ"],
+["يُسَبِّحُ", "مَدَّ", "يَتَعَلَّمُ", "مُبَشِّرٌ"],
+["خَيْراً", "حَكِيمٌ", "عَظِيمٍ", "شَاكِراً"],
+["لَمْ يَقْطَعْ رَحِمَهُ", "يُحْفَظُ الْعَهْدُ"],
+["الصَّادِقُ يُحِبُّ الصِّدْقَ", "أَتَعَلَّمُ أَدَباً رَفِيعاً"],
+["الصِّدْقُ يُنْجِي", "بِصَبْرٍ جَمِيلٍ"],
+["وَقُلْ رَبِّ زِدْنِي عِلْماً نَافِعاً"]],
+[["نَظَرَ", "حَفِظَ", "شَرُفَ", "رَكِبَ"],
+["اِسْمَعْ", "يَنْصُرُ", "لَيْلٌ", "زُرْهُ"],
+["هَدَى", "يَعُودُ", "رَسُولِي", "عَلَا"],
+["الْوَقْتُ", "الرَّسُولُ", "الطَّعَامُ", "الْمَسْجِدُ"],
+["يُقَدِّمُ", "رَدَّ", "يَتَذَكَّرُ", "مُكَرَّمٌ"],
+["نُوراً", "عَلِيمٌ", "كَرِيمٍ", "صَابِراً"],
+["لَمْ يَهْمِلْ وَاجِبَهُ", "يُقْرَأُ الْكِتَابُ"],
+["الْمُؤْمِنُ يُحْسِنُ الْقَوْلَ", "أَحْفَظُ سُورَةً قَصِيرَةً"],
+["الْأَدَبُ يَزِينُ", "بِقَلْبٍ سَلِيمٍ"],
+["رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً"]],
+[["صَدَقَ", "فَرِحَ", "عَظُمَ", "شَهِدَ"],
+["اُشْكُرْ", "يَحْفَظُ", "خَيْرٌ", "صُنْهُ"],
+["قَضَى", "يَتُوبُ", "كِتَابِي", "نَجَا"],
+["الْخَيْرُ", "الدِّينُ", "الْحَيَاةُ", "الْعَمَلُ"],
+["يُكَرِّمُ", "حَقَّ", "يَتَصَدَّقُ", "مُهَذَّبٌ"],
+["أَجْراً", "بَصِيرٌ", "حَكِيمٍ", "حَافِظاً"],
+["لَمْ يَتْرُكْ صَلَاتَهُ", "يُكْتَبُ الْأَجْرُ"],
+["الْكَرِيمُ يُعْطِي السَّائِلَ", "أَعْمَلُ عَمَلاً صَالِحاً"],
+["الْحَيَاءُ يُجَمِّلُ", "بِعَمَلٍ دَائِمٍ"],
+["الْحَمْدُ لِلهِ الَّذِي بِنِعْمَتِهِ تَتِمُّ الصَّالِحَاتُ"]],
+[["جَلَسَ", "عَمِلَ", "قَرُبَ", "نَزَلَ"],
+["اُدْخُلْ", "يَشْكُرُ", "سَيْفٌ", "كُلْهُ"],
+["مَشَى", "يَصُومُ", "بِلَادِي", "سَمَا"],
+["الْبَابُ", "السَّمَاءُ", "الْأَرْضُ", "التَّمْرُ"],
+["يُصَدِّقُ", "شَدَّ", "يَتَحَدَّثُ", "مُقَدَّمٌ"],
+["بِرّاً", "سَمِيعٌ", "عَلِيمٍ", "غَافِلاً"],
+["لَمْ يَرْفَعْ صَوْتَهُ", "يُحْتَرَمُ الْكَبِيرُ"],
+["الطَّالِبُ يُطِيعُ مُعَلِّمَهُ", "أَسْمَعُ حَدِيثاً شَرِيفاً"],
+["الْحَقُّ يَعْلُو", "بِقَوْلٍ سَدِيدٍ"],
+["إِنَّ اللهَ مَعَ الصَّابِرِينَ وَالْمُحْسِنِينَ"]],
+[["فَتَحَ", "رَحِمَ", "بَعُدَ", "صَبَرَ"],
+["اِفْتَحْ", "يَغْفِرُ", "عَيْنٌ", "بِعْهُ"],
+["جَرَى", "يَزُورُ", "يَمِينِي", "دَنَا"],
+["الْقَلَمُ", "الدَّرْسُ", "الْيَوْمُ", "الضَّيْفُ"],
+["يُرَتِّبُ", "ظَنَّ", "يَتَبَسَّمُ", "مُطَهَّرٌ"],
+["رِزْقاً", "لَطِيفٌ", "خَبِيرٍ", "ذَاكِراً"],
+["لَمْ يَنْسَ ذِكْرَ اللهِ", "يُغْسَلُ الثَّوْبُ"],
+["الْوَلَدُ يُسَاعِدُ وَالِدَهُ", "أَكْتُبُ دَرْساً جَدِيداً"],
+["الصَّبْرُ مِفْتَاحُ", "بِنَفْسٍ رَاضِيَةٍ"],
+["خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ"]],
+[["غَفَرَ", "لَعِبَ", "صَلُحَ", "خَرَجَ"],
+["اُخْرُجْ", "يَعْبُدُ", "طَيْرٌ", "ضَعْهُ"],
+["بَكَى", "يَدْعُو", "صَلَاتِي", "رَجَا"],
+["الْجَنَّةُ", "اللَّيْلُ", "النَّهَارُ", "الْفَجْرُ"],
+["يُنَظِّفُ", "عَدَّ", "يَتَوَكَّلُ", "مُعَلَّمٌ"],
+["صِدْقاً", "قَدِيرٌ", "مُبِينٍ", "عَابِداً"],
+["لَمْ يَغْضَبْ مِنْ أَخِيهِ", "يُفْتَحُ الْبَابُ"],
+["الْمُجْتَهِدُ يَنَالُ الْعُلَا", "أَقُولُ قَوْلاً مَعْرُوفاً"],
+["الْإِيمَانُ يَهْدِي", "بِنُورٍ مُبِينٍ"],
+["مَنْ سَلَكَ طَرِيقاً يَلْتَمِسُ فِيهِ عِلْماً"]],
+[["دَخَلَ", "ضَحِكَ", "كَبُرَ", "رَفَعَ"],
+["اِحْفَظْ", "يَسْجُدُ", "قَوْلٌ", "زِدْهُ"],
+["رَعَى", "يَطُوفُ", "طَرِيقِي", "بَدَا"],
+["الْمَاءُ", "الطَّرِيقُ", "الْحَمْدُ", "الشُّكْرُ"],
+["يُحَدِّثُ", "سَرَّ", "يَتَأَدَّبُ", "مُيَسَّرٌ"],
+["فَضْلاً", "شَهِيدٌ", "مَجِيدٍ", "قَائِماً"],
+["لَمْ يَسْخَرْ مِنْ غَيْرِهِ", "يُرْفَعُ الْعَلَمُ"],
+["الْمُسْلِمُ يَصِلُ رَحِمَهُ", "أُقَدِّمُ خَيْراً لِلنَّاسِ"],
+["الْكَلِمَةُ الطَّيِّبَةُ", "بِوَجْهٍ بَشُوشٍ"],
+["اتَّقِ اللهَ حَيْثُمَا كُنْتَ وَأَتْبِعِ السَّيِّئَةَ الْحَسَنَةَ"]],
+[["حَمِدَ", "نَصَرَ", "بَلُغَ", "قَطَعَ"],
+["اُنْظُرْ", "يَرْكَعُ", "لَوْنٌ", "سَلْهُ"],
+["سَقَى", "يَمُوتُ", "قَلَمِي", "شَفَا"],
+["الْحِكْمَةُ", "السَّلَامُ", "الْوَالِدُ", "الصَّدِيقُ"],
+["يُبَشِّرُ", "حَجَّ", "يَتَضَرَّعُ", "مُعَطَّرٌ"],
+["شُكْراً", "عَزِيزٌ", "حَمِيدٍ", "رَاكِعاً"],
+["لَمْ يَبْخَلْ بِمَالِهِ", "يُكْرَمُ الْعَالِمُ"],
+["الصَّالِحُ يَدْعُو رَبَّهُ", "أَسْأَلُ اللهَ الْعَافِيَةَ"],
+["الدُّعَاءُ عِبَادَةٌ", "بِخُشُوعٍ تَامٍّ"],
+["لَا يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لِأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ"]],
+[["رَزَقَ", "بَخِلَ", "طَهُرَ", "جَمَعَ"],
+["اِصْبِرْ", "يَشْهَدُ", "يَوْمٌ", "قُمْهُ"],
+["كَوَى", "يَسُودُ", "حَيَاتِي", "مَحَا"],
+["الْقَلْبُ", "الذِّكْرُ", "الْإِحْسَانُ", "النَّاسُ"],
+["يُعَظِّمُ", "بَرَّ", "يَتَفَضَّلُ", "مُبَارَكٌ"],
+["حَمْداً", "غَفُورٌ", "وَدُودٍ", "سَاجِداً"],
+["لَمْ يَظْلِمْ أَحَداً", "يُحَبُّ الصَّادِقُ"],
+["الْعَاقِلُ يَحْفَظُ لِسَانَهُ", "أُحِبُّ وَطَنِي وَأَهْلِي"],
+["الْأَمَانَةُ خُلُقٌ", "بِإِخْلَاصٍ وَيَقِينٍ"],
+["مَنْ دَلَّ عَلَى خَيْرٍ فَلَهُ مِثْلُ أَجْرِ فَاعِلِهِ"]],
+[["سَأَلَ", "نَدِمَ", "عَذُبَ", "حَكَمَ"],
+["اِعْمَلْ", "يَصْنَعُ", "غَيْثٌ", "صِلْهُ"],
+["رَوَى", "يَبُوحُ", "جِيرَانِي", "عَفَا"],
+["الْجَارُ", "التَّقْوَى", "الْإِيمَانُ", "الشَّجَرُ"],
+["يُسَهِّلُ", "مَسَّ", "يَتَعَوَّذُ", "مُفَضَّلٌ"],
+["لُطْفاً", "خَبِيرٌ", "شَكُورٍ", "قَانِتاً"],
+["لَمْ يُؤْذِ جَارَهُ", "يُحْفَظُ السِّرُّ"],
+["الْجَارُ يُكْرِمُ جَارَهُ", "أَتْلُو آيَاتٍ بَيِّنَاتٍ"],
+["الْإِحْسَانُ يَدُومُ", "بِخُلُقٍ كَرِيمٍ"],
+["إِنَّ الصَّدْقَ يَهْدِي إِلَى الْبِرِّ وَالْجَنَّةِ"]],
+[["وَجَدَ", "عَطِشَ", "جَمُلَ", "بَذَلَ"],
+["اُكْتُبْ", "يَمْنَعُ", "ضَوْءٌ", "قِفْهُ"],
+["طَوَى", "يَشُقُّ", "أَخْلَاقِي", "شَكَا"],
+["الْحِلْمُ", "السَّعَادَةُ", "الْفَضْلُ", "الرَّحْمَةُ"],
+["يُجَمِّلُ", "هَمَّ", "يَتَفَقَّهُ", "مُحَبَّبٌ"],
+["يُسْراً", "رَؤُوفٌ", "حَلِيمٍ", "تَائِباً"],
+["لَمْ يُضَيِّعْ وَقْتَهُ", "يُقْبَلُ الْعُذْرُ"],
+["الرَّحِيمُ يَرْحَمُ الضَّعِيفَ", "أَزُورُ مَرِيضاً مُحْتَاجاً"],
+["الرِّفْقُ زِينَةٌ", "بِلُطْفٍ وَحِكْمَةٍ"],
+["إِنَّ الرِّفْقَ لَا يَكُونُ فِي شَيْءٍ إِلَّا زَانَهُ"]],
+[["وَعَدَ", "أَمِنَ", "فَصُحَ", "نَصَحَ"],
+["اِنْصُرْ", "يَزْرَعُ", "بَيْعٌ", "دَعْهُ"],
+["أَتَى", "يَجُودُ", "دُرُوسِي", "حَمَى"],
+["الْوَعْدُ", "الصِّدْقُ", "الْحِفْظُ", "الدُّعَاءُ"],
+["يُشَجِّعُ", "ضَمَّ", "يَتَقَبَّلُ", "مُقَدَّسٌ"],
+["وُدّاً", "سَرِيعٌ", "مَتِينٍ", "حَامِداً"],
+["لَمْ يُخْلِفْ وَعْدَهُ", "يُشْكَرُ الْمُحْسِنُ"],
+["الْوَفِيُّ يَحْفَظُ الْوُدَّ", "أَزْرَعُ شَجَرَةً مُثْمِرَةً"],
+["الْوَفَاءُ شِيمَةٌ", "بِعَزْمٍ قَوِيٍّ"],
+["الْمُسْلِمُ أَخُو الْمُسْلِمِ لَا يَظْلِمُهُ وَلَا يُسْلِمُهُ"]],
+[["قَدِمَ", "حَزِنَ", "لَطُفَ", "مَنَحَ"],
+["اِجْتَهِدْ", "يَحْمِدُ", "صَوْتٌ", "زِنْهُ"],
+["مَضَى", "يَفُوزُ", "مَدْرَسَتِي", "دَنَا"],
+["الْحِفْظُ", "التَّلَاوَةُ", "الْمُصْحَفُ", "السُّورَةُ"],
+["يُجَوِّدُ", "حَثَّ", "يَتَدَبَّرُ", "مُرَتَّلٌ"],
+["تَرْتِيلاً", "عَظِيمٌ", "مُبَارَكٍ", "تَالِياً"],
+["لَمْ يَهْجُرِ الْقُرْآنَ", "يُتْلَى الذِّكْرُ"],
+["الْحَافِظُ يَتَدَبَّرُ الْآيَاتِ", "أَقْرَأُ بِصَوْتٍ نَدِيٍّ"],
+["الْقُرْآنُ رَبِيعُ", "بِتَمَهُّلٍ وَوَقَارٍ"],
+["وَرَتِّلِ الْقُرْآنَ تَرْتِيلاً خَاشِعاً"]],
+[["بَسَطَ", "رَضِيَ", "سَهُلَ", "غَرَسَ"],
+["اُشْكُرُوا", "يَبْسُطُ", "نَوْمٌ", "قُلْهُ"],
+["يَحْيَا", "يَصُونُ", "نِعَمِي", "سَمَا"],
+["الْحَيَاءُ", "الطَّهَارَةُ", "النَّظَافَةُ", "الْوُضُوءُ"],
+["يُطَهِّرُ", "زَكَّى", "يَتَنَظَّفُ", "مُزَيَّنٌ"],
+["طُهْراً", "نَظِيفٌ", "طَيِّبٍ", "مُتَوَضِّئاً"],
+["لَمْ يَتْرُكِ السِّوَاكَ", "يُغْسَلُ الْوَجْهُ"],
+["النَّظِيفُ يُحِبُّهُ اللهُ", "أَلْبَسُ ثَوْباً نَظِيفاً"],
+["الطُّهُورُ شَطْرُ", "بِثِيَابٍ طَاهِرَةٍ"],
+["إِنَّ اللهَ يُحِبُّ التَّوَّابِينَ وَيُحِبُّ الْمُتَطَهِّرِينَ"]],
+[["بَرَّ", "حَنَّ", "كَرُمَ", "لَانَ"],
+["اِرْحَمْ", "يَصِلُ", "خَوْفٌ", "بِرَّهُ"],
+["أَوَى", "يَعُودُ", "وَالِدِي", "رَضِيَ"],
+["الْوَالِدَانِ", "الْبِرُّ", "الطَّاعَةُ", "الرِّضَا"],
+["يُقَبِّلُ", "وَدَّ", "يَتَلَطَّفُ", "مُطِيعٌ"],
+["رِضاً", "بَارٌّ", "رَحِيمٍ", "مُحْسِناً"],
+["لَمْ يَعُقَّ وَالِدَيْهِ", "يُطَاعُ الْأَبُ"],
+["الْبَارُّ يُسْعِدُ أُمَّهُ", "أَدْعُو لِوَالِدَيَّ دَائِماً"],
+["رِضَا الرَّبِّ فِي", "بِصَوْتٍ خَافِتٍ"],
+["رَبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيراً"]],
+[["طَعِمَ", "شَبِعَ", "هَنُؤَ", "أَكَلَ"],
+["اِغْسِلْ", "يَأْكُلُ", "ضَيْفٌ", "كُلْهُ"],
+["سَقَى", "يَذُوقُ", "طَعَامِي", "رَوَى"],
+["الْيَمِينُ", "الطَّعَامُ", "الشَّرَابُ", "النِّعْمَةُ"],
+["يُسَمِّي", "مَدَّ", "يَتَنَاوَلُ", "مُبَارَكٌ"],
+["حَلَالاً", "طَيِّبٌ", "لَذِيذٍ", "شَاكِراً"],
+["لَمْ يَعِبْ طَعَاماً", "يُحْمَدُ اللهُ"],
+["الْمُسْلِمُ يَأْكُلُ بِيَمِينِهِ", "أُسَمِّي اللهَ قَبْلَ الْأَكْلِ"],
+["طَعَامُ الْوَاحِدِ", "بِقَنَاعَةٍ وَرِضاً"],
+["يَا غُلَامُ سَمِّ اللهَ وَكُلْ بِيَمِينِكَ وَكُلْ مِمَّا يَلِيكَ"]],
+[["رَكَعَ", "سَجَدَ", "خَشَعَ", "قَنَتَ"],
+["اِخْشَعْ", "يُسَبِّحُ", "بَيْتٌ", "صَلِّهِ"],
+["مَشَى", "يَقُومُ", "مَسْجِدِي", "أَتَى"],
+["الْمَسْجِدُ", "الصَّلَاةُ", "الْأَذَانُ", "الْقِبْلَةُ"],
+["يُكَبِّرُ", "أَمَّ", "يَتَوَضَّأُ", "مُصَلٍّ"],
+["خُشُوعاً", "قَرِيبٌ", "مُجِيبٍ", "مُصَلِّياً"],
+["لَمْ يَتَأَخَّرْ عَنِ الصَّلَاةِ", "يُقَامُ الْأَذَانُ"],
+["الْمُصَلِّي يَدْخُلُ بِيُمْنَاهُ", "أُحَافِظُ عَلَى صَلَاتِي"],
+["الصَّلَاةُ نُورٌ", "بِسَكِينَةٍ وَوَقَارٍ"],
+["مَنْ غَدَا إِلَى الْمَسْجِدِ أَوْ رَاحَ أَعَدَّ اللهُ لَهُ نُزُلاً"]],
+[["نَصَحَ", "فَهِمَ", "رَشَدَ", "وَهَبَ"],
+["اِنْتَبِهْ", "يَفْهَمُ", "عِلْمٌ", "خُذْهُ"],
+["سَعَى", "يَنَالُ", "أُسْتَاذِي", "عَلَا"],
+["الْمَدْرَسَةُ", "الدِّرَاسَةُ", "الطَّالِبُ", "الْمُعَلِّمُ"],
+["يُذَاكِرُ", "جَدَّ", "يَتَفَوَّقُ", "مُجْتَهِدٌ"],
+["نَجَاحاً", "نَافِعٌ", "مُفِيدٍ", "مُثَابِراً"],
+["لَمْ يَتَكَاسَلْ عَنْ دَرْسِهِ", "يُكْرَمُ الْمُتَفَوِّقُ"],
+["التِّلْمِيذُ يُنْصِتُ لِلشَّرْحِ", "أُحَافِظُ عَلَى كُتُبِي"],
+["الْعِلْمُ نُورٌ", "بِجِدٍّ وَاجْتِهَادٍ"],
+["يَرْفَعِ اللهُ الَّذِينَ آمَنُوا مِنْكُمْ وَالَّذِينَ أُوتُوا الْعِلْمَ دَرَجَاتٍ"]],
+[["سَلِمَ", "عَطَفَ", "حَسُنَ", "بَذَلَ"],
+["اِبْتَسِمْ", "يَرْحَمُ", "خَيْرٌ", "قُلْهُ"],
+["هَدَى", "يَعْفُو", "إِخْوَانِي", "سَمَا"],
+["السَّلَامُ", "التَّعَاوُنُ", "الْإِخَاءُ", "الْمَحَبَّةُ"],
+["يُعِينُ", "حَبَّ", "يَتَعَاوَنُ", "مُتَوَاضِعٌ"],
+["عَفْواً", "حَلِيمٌ", "كَرِيمٍ", "مُتَسَامِحاً"],
+["لَمْ يَقْطَعْ صَدِيقَهُ", "يُنْشَرُ السَّلَامُ"],
+["الْمُؤْمِنُ يَأْلَفُ وَيُؤْلَفُ", "أُسَاعِدُ إِخْوَانِي بِحُبٍّ"],
+["الْأُخُوَّةُ نِعْمَةٌ", "بِصَدْرٍ رَحْبٍ"],
+["وَتَعَاوَنُوا عَلَى الْبِرِّ وَالتَّقْوَى وَلَا تَعَاوَنُوا عَلَى الْإِثْمِ وَالْعُدْوَانِ"]]
+];
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const r2=n=>Math.round(n*100)/100;
+const DEF={types:[{id:'t1',n:'تشكيل',v:1},{id:'t2',n:'تهجئة',v:1},{id:'t3',n:'درج',v:1},{id:'t4',n:'حركات',v:1}],bands:[95,90,80],teacher:'',place:'',phrase:'',colors:null};
+const PH=['بارك الله فيك، وجعل القرآن نور قلبك ورفيق دربك','جعلك الله من أهل القرآن، ونفع بك وأقرّ بك عين والديك','﴿ وَقُل رَّبِّ زِدْنِي عِلْمًا ﴾ [طه: 114]','﴿ يَرْفَعِ اللَّهُ الَّذِينَ آمَنُوا مِنكُمْ وَالَّذِينَ أُوتُوا الْعِلْمَ دَرَجَاتٍ ﴾ [المجادلة: 11]','قال رسول الله ﷺ: «خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ» رواه البخاري'];
+const PHF='أعانك الله ويسّر لك، ومن سار على الدرب بصبر وصل بإذن الله';
+const C0={main:'#1b3a8c',accent:'#7fe0d8',minus:'#c8331f',bg:'#ffffff'};
+const PAL=[['لازوردي',C0],['زمردي',{main:'#0f5a47',accent:'#f0cf7a',minus:'#b3341f',bg:'#ffffff'}],['عنابي',{main:'#7a1f3d',accent:'#f3c9a5',minus:'#b3341f',bg:'#fffaf7'}],['بنفسجي',{main:'#51308f',accent:'#f5c6e8',minus:'#c2255c',bg:'#ffffff'}],['سماوي',{main:'#8fd3f4',accent:'#0b4f8a',minus:'#c8331f',bg:'#ffffff'}],['ليلي',{main:'#23306b',accent:'#ffd479',minus:'#ff8a73',bg:'#0d1530'}]];
+const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const lum=h=>rgb(h).map(v=>(v/=255)<=.03928?v/12.92:((v+.055)/1.055)**2.4).reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0);
+const ratio=(a,b)=>{const x=lum(a),y=lum(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+const mix=(a,b,t)=>'#'+rgb(a).map((v,i)=>Math.round(v+(rgb(b)[i]-v)*t).toString(16).padStart(2,'0')).join('');
+const onOf=h=>ratio(h,'#ffffff')>=ratio(h,'#141a33')?'#ffffff':'#141a33';
+const legible=(c,bg,min)=>{const to=onOf(bg);for(let t=0;t<1;t+=.1){const x=mix(c,to,t);if(ratio(x,bg)>=min)return x}return to};
+const okHex=o=>o&&['main','accent','minus','bg'].every(k=>/^#[0-9a-f]{6}$/i.test(o[k]));
+function paint(o){
+  const st=document.documentElement.style,set=(k,v)=>v?st.setProperty(k,v):st.removeProperty(k);
+  if(!okHex(o)){for(const k of['--lapis','--on','--turq','--red','--redbg','--bg','--ink','--soft','--line','--field','--failc','color-scheme'])set(k);return}
+  const on=onOf(o.main),ink=onOf(o.bg),dark=ink==='#ffffff',field=dark?mix(o.bg,'#ffffff',.07):mix(o.bg,'#ffffff',.6),rb=mix(field,o.minus,.13);
+  set('--lapis',o.main);set('--on',on);set('--turq',legible(o.accent,o.main,3.5));set('--failc',legible('#ffc2b5',o.main,3.5));
+  set('--bg',o.bg);set('--ink',ink);set('--soft',mix(ink,o.bg,.3));set('--line',mix(o.bg,ink,.18));set('--field',field);
+  set('--red',legible(o.minus,rb,4.5));set('--redbg',rb);set('color-scheme',dark?'dark':'light');
+}
+const cols=()=>okHex(conf().colors)?conf().colors:C0;
+
+/* ---- data: cloud when the page offers it, otherwise this device ---- */
+const D={students:{},exams:{},forms:{},conf:{}},LS='rashidi:v1';
+const mode={kind:'wait',base:'',conf:false};
+const pend=new Map(),busy=new Set();
+const readLS=()=>{try{return JSON.parse(localStorage.getItem(LS))||{}}catch{return{}}};
+const conf=()=>({...DEF,...(D.conf.main||{})});
+let db=null;
+function put(kind,id,val){
+  if(val)D[kind][id]=val;else delete D[kind][id];
+  pend.set(kind+'/'+id,val);flush();
+}
+async function flush(){
+  if(mode.kind==='wait')return;
+  if(mode.kind==='local'){pend.clear();try{localStorage.setItem(LS,JSON.stringify(D))}catch{toast('تعذّر الحفظ على هذا الجهاز')}return}
+  for(const key of [...pend.keys()]){
+    if(busy.has(key))continue;
+    busy.add(key);
+    (async()=>{
+      try{while(pend.has(key)){
+        const v=pend.get(key),ref=db.doc(mode.base+'/'+key);
+        if(v)await ref.set(JSON.parse(JSON.stringify(v)));else await ref.delete();
+        if(pend.get(key)===v)pend.delete(key);
+      }}catch(e){console.error(e);const again=/unavailable|exhausted/.test(e?.code);if(!again)pend.delete(key);toast(again?'لم يُحفظ آخر تعديل، ستُعاد المحاولة':'تعذّر حفظ آخر تعديل');if(again)setTimeout(flush,8000)}
+      finally{busy.delete(key)}
+    })();
+  }
+}
+function local(msg){
+  const o=readLS();for(const k in D)D[k]={...(o[k]||{}),...D[k]};
+  mode.kind='local';mode.conf=true;$('status').textContent=msg;flush();resume();renderAll();
+}
+async function connect(){
+  if(!window.claude?.use)return local('البيانات محفوظة على هذا الجهاز فقط.');
+  $('status').textContent='جارٍ الاتصال بمكان الحفظ…';
+  const [d,u]=await Promise.all([claude.use('db'),claude.use('user')]);
+  const id=d&&u&&await u.id();
+  if(!id)return local('لم يتوفر الحفظ في حسابك، فالبيانات محفوظة على هذا الجهاز فقط.');
+  db=d;mode.base='data/users/'+id+'/lists';mode.kind='cloud';flush();
+  const seen=new Set(),late=setTimeout(()=>{$('status').textContent='لم تصل البيانات المحفوظة بعد.';toast('لم تصل البيانات المحفوظة بعد، تأكد من الإنترنت')},10000);
+  for(const k in D)db.collection(mode.base+'/'+k).onSnapshot(s=>{
+    const n={};s.docs.forEach(x=>n[x.id]=JSON.parse(JSON.stringify(x.data())));
+    for(const [key,v] of pend){const [kk,i]=key.split('/');if(kk===k){if(v)n[i]=v;else delete n[i]}}
+    D[k]=n;
+    if(!s.metadata?.fromCache){seen.add(k);mode.conf=seen.has('conf')&&seen.has('forms')}
+    if(seen.size===4){clearTimeout(late);$('status').textContent='البيانات محفوظة في حسابك وتظهر على كل أجهزتك.';resume()}
+    renderAll();
+  },e=>{clearTimeout(late);console.error(e);$('status').textContent='انقطع الاتصال بمكان الحفظ. أعد فتح الصفحة.';toast('انقطع الاتصال بمكان الحفظ')});
+}
+
+/* ---- current exam ---- */
+const fresh=(form='1',sid='')=>({id:uid(),sid,form,errs:[],done:false,at:Date.now()});
+let cur=fresh(),resumed=false,view='exam',fKey='1',certId=null;
+const score=e=>Math.max(0,r2(100-e.errs.reduce((a,x)=>a+x.v,0)));
+const gradeOf=p=>{const b=conf().bands;return p<b[2]?'راسب':p>b[0]?'ممتاز':p>b[1]?'جيد جدًا':'جيد'};
+const gr=e=>e.done&&e.grade||gradeOf(score(e));
+const rowsOf=k=>D.forms[k]?.rows||FORMS[k-1]||[];
+const formKeys=()=>[...new Set([...FORMS.map((_,i)=>String(i+1)),...Object.keys(D.forms)])].sort((a,b)=>a-b);
+const nameOf=e=>D.students[e.sid]?.n||e.name||'بدون اسم';
+const dateOf=t=>{const d=new Date(t),p=n=>String(n).padStart(2,'0');return d.getFullYear()+'/'+p(d.getMonth()+1)+'/'+p(d.getDate())};
+function keep(){
+  if(cur.sid)cur.name=nameOf(cur);
+  if(cur.done){cur.grade=gradeOf(score(cur))}
+  if(cur.errs.length||cur.done||D.exams[cur.id])put('exams',cur.id,JSON.parse(JSON.stringify(cur)));
+}
+function resume(){
+  if(resumed)return;resumed=true;
+  if(cur.errs.length||cur.sid)return;
+  const d=Object.values(D.exams).filter(e=>!e.done).sort((a,b)=>b.at-a.at)[0];
+  if(d&&Date.now()-d.at<864e5)cur=JSON.parse(JSON.stringify(d));
+}
+function swap(change){            /* another student or form while marks exist */
+  const old=cur;
+  if(old.done||old.errs.length&&old.sid){
+    keep();cur=fresh(old.form,old.sid);change(cur);
+    if(!old.done)toast('حُفظ اختبار '+nameOf(old)+' غير مكتمل في النتائج',['رجوع إليه',()=>{cur=old;renderExam()}]);
+  }else{change(cur);keep()}
+  renderExam();
+}
+
+/* ---- drawing ---- */
+const opts=(a,sel)=>a.map(([v,t])=>`<option value="${esc(v)}"${v===sel?' selected':''}>${esc(t)}</option>`).join('');
+const studs=()=>Object.entries(D.students).sort((a,b)=>a[1].n.localeCompare(b[1].n,'ar'));
+function rowHTML(q){
+  const c=conf(),mine=cur.errs.map((e,i)=>({...e,i})).filter(e=>e.q===q);
+  return `<span class="num">${q+1}</span><div class="words">${(rowsOf(cur.form)[q]||[]).map(w=>`<span>${esc(w)}</span>`).join('')}</div>
+  <div class="minus">${c.types.map(t=>`<button data-q="${q}" data-t="${esc(t.id)}" class="${mine.some(e=>e.t===t.id)?'on':''}" aria-label="ناقص ${esc(t.v)}، خطأ ${esc(t.n)}، سؤال ${q+1}"><i>−</i>${esc(t.n)}</button>`).join('')}</div>
+  <div class="errs">${mine.map(e=>`<button data-rm="${e.i}" aria-label="إلغاء خطأ ${esc(e.n)}">${esc(e.n)} <bdi dir="ltr">−${esc(e.v)}</bdi> ✕</button>`).join('')}</div>`;
+}
+function renderScore(){
+  const p=score(cur),g=gradeOf(p);
+  $('pts').textContent=p;$('grade').textContent=g;$('score').classList.toggle('fail',g==='راسب');
+  $('undo').disabled=!cur.errs.length;$('fin').textContent=cur.done?'الشهادة':'إنهاء';
+}
+function renderExam(){
+  $('stu').innerHTML=opts([['','اختر الطالب'],...studs().map(([i,s])=>[i,s.n]),...(cur.sid&&!D.students[cur.sid]?[[cur.sid,nameOf(cur)]]:[]),['+','إضافة طالب…']],cur.sid);
+  $('form').innerHTML=opts(formKeys().map(k=>[k,'النموذج '+k]),cur.form);
+  $('rows').innerHTML=rowsOf(cur.form).map((_,q)=>`<li>${rowHTML(q)}</li>`).join('');
+  renderScore();
+}
+function patch(q){const li=$('rows').children[q],f=document.activeElement,t=li.contains(f)&&f.dataset.t;
+  li.innerHTML=rowHTML(q);if(t)[...li.querySelectorAll('[data-t]')].find(b=>b.dataset.t===t)?.focus({preventScroll:true});renderScore();keep()}
+function renderResults(){
+  const f=$('filter').value;
+  $('filter').innerHTML=opts([['','كل الطلاب'],...studs().map(([i,s])=>[i,s.n])],f);
+  const a=Object.values(D.exams).filter(e=>!f||e.sid===f).sort((x,y)=>y.at-x.at);
+  $('list').innerHTML=a.map(e=>`<li><div><b>${esc(nameOf(e))}</b><div class="muted">النموذج ${esc(e.form)}، <bdi>${dateOf(e.at)}</bdi>، عدد الأخطاء ${e.errs.length}</div></div>
+   <div><span class="pt">${score(e)}</span> ${e.done?esc(gr(e)):'غير مكتمل'}</div>
+   <div class="row">${e.done?`<button data-cert="${esc(e.id)}" class="go">الشهادة</button><button data-open="${esc(e.id)}">تعديل</button>`:`<button data-open="${esc(e.id)}" class="go">متابعة</button>`}<button data-drop="${esc(e.id)}" class="del">حذف</button></div></li>`).join('')
+   ||'<li><p>لا توجد نتائج بعد. اختبر طالبًا ثم اضغط «إنهاء» لتظهر نتيجته هنا.</p></li>';
+}
+function renderSetup(force){
+  if(!force&&$('v-setup').contains(document.activeElement)&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;
+  const c=conf(),off=mode.conf?'':'disabled';
+  $('types').innerHTML=c.types.map(t=>`<div class="type"><label>اسم الخطأ<input id="tn-${esc(t.id)}" data-tn="${esc(t.id)}" value="${esc(t.n)}" ${off}></label><label>ينقص<input id="tv-${esc(t.id)}" data-tv="${esc(t.id)}" type="number" inputmode="decimal" min="0.25" step="0.25" value="${esc(t.v)}" ${off}></label><button data-td="${esc(t.id)}" class="del" ${off||(c.types.length<2?'disabled':'')}>حذف</button></div>`).join('');
+  c.bands.forEach((b,i)=>$('b'+i).value=b);$('place').value=c.place;$('teacher').value=c.teacher;
+  const k=cols();for(const x in C0)$('c-'+x).value=k[x];
+  $('pals').innerHTML=PAL.map(([n,p],i)=>`<button data-pal="${i}" aria-pressed="${JSON.stringify(p)===JSON.stringify(k)}" ${off}><i style="background:${p.main};border-color:${p.accent}"></i>${n}</button>`).join('');
+  const own=c.phrase&&!PH.includes(c.phrase);$('phSel').innerHTML=opts([...PH.map(x=>[x,x]),['+','عبارة أكتبها بنفسي']],own?'+':c.phrase||PH[0]);
+  $('phBox').hidden=!own;$('phrase').value=own?c.phrase:'';
+  for(const i of['b0','b1','b2','place','teacher','addType','phSel','phrase','cReset',...Object.keys(C0).map(x=>'c-'+x)])$(i).disabled=!mode.conf;
+  $('students').innerHTML=studs().map(([i,s])=>`<div class="type" style="grid-template-columns:minmax(0,1fr) auto"><input id="s-${esc(i)}" data-sn="${esc(i)}" aria-label="اسم الطالب" value="${esc(s.n)}"><button data-sd="${esc(i)}" class="del">حذف</button></div>`).join('')||'<p class="muted">لم تُضف أي طالب بعد.</p>';
+  $('fSel').innerHTML=opts(formKeys().map(k=>[k,'النموذج '+k]),fKey);
+  $('fRows').innerHTML=rowsOf(fKey).map((r,q)=>`<input id="fr-${q}" data-fr="${q}" ${mode.conf?'':'disabled'} aria-label="سؤال ${q+1}" value="${esc(r.join(' | '))}">`).join('');
+  $('fReset').textContent=FORMS[fKey-1]?'استرجاع النص الأصلي':'حذف هذا النموذج';$('fReset').disabled=!D.forms[fKey];
+}
+function renderAll(){
+  if(!/^c-/.test(document.activeElement?.id))paint(conf().colors);
+  if(!cur.errs.length||view!=='exam'||!$('stu').options.length||document.activeElement===document.body)renderExam();
+  renderResults();renderSetup();
+}
+function show(v){view=['exam','results','setup'].includes(v)?v:'exam';
+  for(const k of['exam','results','setup'])$('v-'+k).hidden=k!==view;
+  document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')==='#'+view?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  if(view==='exam')renderExam();if(view==='results')renderResults();if(view==='setup')renderSetup(true);scrollTo(0,0)}
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+let tt;
+function toast(m,act){const t=$('toast');t.textContent=m;if(act){const b=document.createElement('button');b.textContent=act[0];b.onclick=()=>{t.hidden=true;act[1]()};t.append(b)}
+  t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,act?7000:3500)}
+
+/* ---- certificate ---- */
+const phraseOf=e=>e.phrase||(gr(e)==='راسب'?PHF:conf().phrase||PH[0]);
+async function drawCert(e){
+  const U='"IBM Plex Sans Arabic",Tahoma,sans-serif',N='"Scheherazade New","Traditional Arabic",serif';
+  try{await Promise.race([Promise.all([`700 90px ${N}`,`500 40px ${N}`,`700 40px ${U}`,`400 30px ${U}`].map(f=>document.fonts.load(f,'شهادة 100'))),new Promise(r=>setTimeout(r,4000))])}catch{}
+  const W=1754,H=1240,cv=document.createElement('canvas');cv.width=W;cv.height=H;
+  const g=cv.getContext('2d'),c=conf(),p=score(e),gd=gr(e),fail=gd==='راسب',K=cols(),M=K.main,A=K.accent,onM=onOf(M),lap=legible(M,'#ffffff',4.5),sealC=fail?'#8a2a1c':M,onS=onOf(sealC);
+  const star=(x,y,r,fill,rot=0)=>{g.save();g.translate(x,y);g.rotate(rot);g.fillStyle=fill;g.beginPath();
+    for(let i=0;i<16;i++){const a=i*Math.PI/8,q=i%2?r*.765:r;g[i?'lineTo':'moveTo'](Math.cos(a)*q,Math.sin(a)*q)}g.closePath();g.fill();g.restore()};
+  const txt=(s,x,y,f,col,max=1300,al='center')=>{g.font=f;g.fillStyle=col;g.textAlign=al;g.direction='rtl';g.textBaseline='middle';
+    let z=parseInt(f.match(/(\d+)px/)[1]);while(g.measureText(s).width>max&&z>18){z-=2;g.font=f.replace(/\d+px/,z+'px')}g.fillText(s,x,y)};
+  g.fillStyle=M;g.fillRect(0,0,W,H);
+  /* tile border */
+  const S=62,nx=Math.round(W/S),ny=Math.round(H/S),sx=W/nx,sy=H/ny;
+  for(let i=0;i<nx;i++)for(let j=0;j<ny;j++)if(!i||!j||i===nx-1||j===ny-1){const x=(i+.5)*sx,y=(j+.5)*sy;star(x,y,25,A);star(x,y,15,M);star(x,y,7,onM)}
+  g.fillStyle='#fff';g.fillRect(74,74,W-148,H-148);
+  g.strokeStyle=A;g.lineWidth=4;g.strokeRect(92,92,W-184,H-184);
+  const ink='#141a33',soft='#586080';
+  if(c.place)txt(c.place,W/2,140,`500 32px ${U}`,soft);
+  txt(fail?'نتيجة اختبار':'شهادة تقدير',W/2,228,`700 108px ${N}`,lap);
+  txt(fail?'نتيجة اختبار القاعدة الرشيدية للطالب':'تُمنح هذه الشهادة للطالب',W/2,322,`400 34px ${U}`,ink);
+  txt(nameOf(e),W/2,436,`700 96px ${N}`,ink,1350);
+  g.fillStyle=A;g.fillRect(W/2-260,500,520,4);
+  txt((fail?'في ':'لاجتياز اختبار القاعدة الرشيدية، ')+'النموذج '+e.form,W/2,546,`400 34px ${U}`,ink);
+  txt(phraseOf(e),W/2,622,`700 56px ${N}`,lap,1440);
+  star(W/2,820,146,A,Math.PI/8);star(W/2,820,128,sealC);
+  g.direction='ltr';txt(String(p),W/2,808,`700 88px ${U}`,onS,172);txt('من 100',W/2,870,`500 28px ${U}`,onS);
+  txt('التقدير',W/2+440,765,`400 34px ${U}`,soft,400);txt(gd,W/2+440,832,`700 64px ${U}`,fail?'#a53220':lap,420);
+  const by={};e.errs.forEach(x=>by[x.n]=(by[x.n]||0)+1);
+  const L=Object.entries(by).slice(0,5);
+  txt(L.length?'الأخطاء':'بلا أخطاء',W/2-440,L.length?800-L.length*24-6:800,`${L.length?400:700} ${L.length?34:44}px ${U}`,L.length?soft:lap,400);
+  L.forEach(([n,k],i)=>txt(n+': '+k,W/2-440,800-L.length*24+48+i*48,`500 34px ${U}`,ink,400));
+  const foot=(x,a,b)=>{txt(a,x,1012,`400 30px ${U}`,soft,420);if(b)txt(b,x,1066,`700 38px ${U}`,ink,430);else{g.fillStyle='#b9c1da';g.fillRect(x-150,1086,300,3)}};
+  foot(W/2+480,'المعلم',c.teacher);foot(W/2,'التاريخ','\u200e'+dateOf(e.at));foot(W/2-480,'التوقيع','');
+  return cv;
+}
+let certCv=null,dl=null;
+async function openCert(id){
+  const e=D.exams[id];if(!e)return;certId=id;
+  const ph=phraseOf(e);$('cPh').innerHTML=opts([...new Set([ph,conf().phrase||PH[0],...PH,PHF])].map(x=>[x,x]),ph);
+  certCv=await drawCert(e);$('certImg').src=certCv.toDataURL('image/png');
+  $('certImg').alt=`شهادة ${nameOf(e)}: ${score(e)} من 100، ${gr(e)}`;
+  dl=window.claude?.use?await Promise.race([claude.use('downloads'),new Promise(r=>setTimeout(r,2500))]):null;
+  const ok=dl||!window.claude?.use;$('save').hidden=!ok;
+  $('certNote').textContent=ok?'تُحفظ الشهادة صورةً جاهزة للطباعة على ورق A4 بالعرض.':'لحفظ الشهادة، اضغط مطولًا على الصورة أو انقر عليها بالزر الأيمن ثم احفظها.';
+  if(!$('cert').open)$('cert').showModal();
+}
+$('cPh').onchange=ev=>{const e={...D.exams[certId],phrase:ev.target.value};put('exams',e.id,e);if(cur.id===e.id)cur.phrase=e.phrase;openCert(e.id)};
+$('save').onclick=()=>certCv.toBlob(async b=>{
+  const filename='شهادة '+nameOf(D.exams[certId]).replace(/[\\/:*?"<>|]/g,' ')+'.png';
+  if(dl){try{await dl.save({filename,data:b})}catch(e){console.error(e);toast('لم تُنزَّل الشهادة')}return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+},'image/png');
+
+/* ---- events ---- */
+$('rows').onclick=ev=>{
+  const b=ev.target.closest('button');if(!b)return;
+  if(b.dataset.t){const t=conf().types.find(x=>x.id===b.dataset.t);cur.errs.push({q:+b.dataset.q,t:t.id,n:t.n,v:t.v});patch(+b.dataset.q)}
+  else{const [e]=cur.errs.splice(+b.dataset.rm,1);patch(e.q)}
+};
+$('editWords').onclick=()=>{fKey=cur.form;history.replaceState(null,'','#setup');show('setup');$('wordsH').scrollIntoView()};
+$('undo').onclick=()=>{const e=cur.errs.pop();if(e)patch(e.q)};
+const askStudent=()=>{$('oneName').value='';$('stuDlg').showModal()};
+$('stu').onchange=ev=>{const v=ev.target.value;if(v==='+'){ev.target.value=cur.sid;return askStudent()}swap(c=>c.sid=v)};
+$('form').onchange=ev=>{const v=ev.target.value;swap(c=>c.form=v)};
+$('fin').onclick=()=>{
+  if(!cur.sid){if(studs().length){toast('اختر اسم الطالب أولًا');$('stu').focus()}else askStudent();return}
+  if(!cur.done){cur.done=true;cur.at=Date.now()}
+  keep();openCert(cur.id);
+};
+$('stuForm').onsubmit=ev=>{ev.preventDefault();const n=$('oneName').value.trim();if(!n)return $('oneName').focus();
+  const id=uid();put('students',id,{n});$('stuDlg').close();swap(c=>c.sid=id)};
+$('next').onclick=()=>{cur=fresh(cur.form);$('cert').close();location.hash='exam';show('exam')};
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+$('filter').onchange=renderResults;
+$('list').onclick=ev=>{const d=ev.target.closest('button')?.dataset;if(!d)return;
+  if(d.cert)openCert(d.cert);
+  if(d.open){if(cur.errs.length&&cur.id!==d.open)keep();cur=JSON.parse(JSON.stringify(D.exams[d.open]));location.hash='exam';show('exam')}
+  if(d.drop){const e=D.exams[d.drop];put('exams',d.drop,null);if(cur.id===d.drop)cur=fresh(cur.form);renderResults();toast('حُذفت النتيجة',['تراجع',()=>{put('exams',e.id,e);renderResults()}])}};
+const saveConf=f=>{const c=JSON.parse(JSON.stringify(conf()));f(c);put('conf','main',c)};
+$('v-setup').addEventListener('change',ev=>{const t=ev.target,d=t.dataset,v=t.value.trim();
+  if(d.tn||d.tv){const id=d.tn||d.tv,num=r2(parseFloat(v));if(d.tn?!v:!(num>0&&num<=100)){toast(d.tn?'اكتب اسم الخطأ':'اكتب رقمًا أكبر من صفر');return renderSetup(true)}
+    saveConf(c=>{const x=c.types.find(x=>x.id===id);if(d.tn)x.n=v;else x.v=num;if(!cur.done)cur.errs.forEach(e=>{if(e.t===id){e.n=x.n;e.v=x.v}})});if(!cur.done)keep()}
+  else if(/^b\d$/.test(t.id)){const b=[0,1,2].map(i=>parseFloat($('b'+i).value));
+    if(!(b[0]<=100&&b[0]>b[1]&&b[1]>=b[2]&&b[2]>=0)){toast('يجب أن تكون الحدود مرتبة من الأعلى إلى الأدنى');return renderSetup(true)}saveConf(c=>c.bands=b)}
+  else if(t.id==='phSel'){if(v==='+'){$('phBox').hidden=false;$('phrase').focus()}else{saveConf(c=>c.phrase=v);$('phBox').hidden=true}}
+  else if(t.id==='phrase'){if(v)saveConf(c=>c.phrase=v)}
+  else if(/^c-/.test(t.id)){saveConf(c=>c.colors=pick());paint(conf().colors);renderSetup(true)}
+  else if(t.id==='place'||t.id==='teacher')saveConf(c=>c[t.id]=v);
+  else if(d.sn){if(v)put('students',d.sn,{n:v});else renderSetup(true)}
+  else if(t.id==='fSel'){fKey=t.value;renderSetup(true)}
+  else if(d.fr){const rows=JSON.parse(JSON.stringify(rowsOf(fKey)));rows[d.fr]=v.split('|').map(s=>s.trim()).filter(Boolean);
+    put('forms',fKey,{rows:rows.map(r=>r)});$('fReset').disabled=false;toast('حُفظت كلمات السؤال '+(+d.fr+1))}
+});
+const pick=()=>Object.fromEntries(Object.keys(C0).map(x=>[x,$('c-'+x).value]));
+$('v-setup').addEventListener('input',ev=>{if(/^c-/.test(ev.target.id))paint(pick())});
+$('v-setup').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.pal||b.id==='cReset'){const v=d.pal>0?{...PAL[d.pal][1]}:null;saveConf(c=>c.colors=v);paint(v);renderSetup(true)}
+  if(b.id==='addType'){const id=uid();saveConf(c=>c.types.push({id,n:'خطأ جديد',v:1}));renderSetup(true);$('tn-'+id).select()}
+  if(d.td){const old=conf().types;saveConf(c=>c.types=c.types.filter(x=>x.id!==d.td));renderSetup(true);toast('حُذف النوع',['تراجع',()=>{saveConf(c=>c.types=old);renderSetup(true)}])}
+  if(b.id==='addStu'){const a=$('names').value.split(/[\n،,]+/).map(s=>s.trim()).filter(Boolean);if(!a.length)return $('names').focus();
+    a.forEach(n=>put('students',uid(),{n}));$('names').value='';renderSetup(true);toast(a.length===1?'أُضيف الطالب':'أُضيف '+a.length+' من الطلاب')}
+  if(d.sd){const s=D.students[d.sd];put('students',d.sd,null);renderSetup(true);toast('حُذف الطالب، ونتائجه باقية',['تراجع',()=>{put('students',d.sd,s);renderSetup(true)}])}
+  if(b.id==='fNew'){fKey=String(Math.max(...formKeys().map(Number))+1);put('forms',fKey,{rows:Array.from({length:10},()=>[])});renderSetup(true);$('fr-0').focus()}
+  if(b.id==='fReset'){const k=fKey,o=D.forms[k];put('forms',k,null);if(!FORMS[k-1]){fKey='1';if(cur.form===k)cur.form='1'}renderSetup(true);toast(FORMS[k-1]?'رجع النص الأصلي':'حُذف النموذج',['تراجع',()=>{put('forms',k,o);fKey=k;renderSetup(true)}])}
+});
+
+/* ---- start ---- */
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({cur,view,names:$('names').value}));
+const start=d=>{if(d?.cur){cur=d.cur;resumed=true;$('names').value=d.names||''}show(location.hash.slice(1)||d?.view);connect().catch(e=>{console.error(e);local('تعذّر الاتصال، فالبيانات محفوظة على هذا الجهاز فقط.')})};
+hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script>
+</body></html>
