@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <title>اختبارات الرشيدي</title>
-<meta name="claude:search" content="Arabic scoring sheet for oral reading tests based on Al-Qaida Ar-Rashidiya. The examiner picks a student and one of 20 forms, taps red minus buttons beside each of the ten lines to deduct marks by mistake type, and watches a live score out of 100. It keeps results, lets mistake types and grade bands be edited, and makes a downloadable certificate. Deep lapis score band, white page, vermilion minus buttons.">
+<meta name="claude:search" content="Arabic scoring sheet for oral reading tests based on Al-Qaida Ar-Rashidiya. The examiner picks a student and one of 20 forms, taps red minus buttons beside each of the ten lines to deduct marks by mistake type, and watches a live score out of 100. It keeps results, lets mistake types and grade bands be edited, and makes a downloadable certificate, with a designer for its template, texts, fonts, colours, logo and layout. Each word sits in its own box. Fonts, colours, box shapes, layout and button texts can be changed inside the page.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Scheherazade+New:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Reem+Kufi:wght@400;700&family=Cairo:wght@400;700&family=Scheherazade+New:wght@500;700&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0d1530);--ink:light-dark(#141a33,#eef1fb);--soft:light-dark(#586080,#a9b3d6);--line:light-dark(#d5daea,#2c3866);--field:light-dark(#fff,#16204a);--lapis:light-dark(#1b3a8c,#1a2f78);--on:#fff;--turq:#7fe0d8;--red:light-dark(#c8331f,#ff8a73);--redbg:light-dark(#fdeae6,#46201f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans Arabic",Tahoma,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--uf,"IBM Plex Sans Arabic"),Tahoma,sans-serif}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--field);padding:6px 16px;font-weight:500}
 button:disabled{opacity:.45;cursor:default}
@@ -21,15 +21,19 @@ label{display:grid;gap:4px;font-size:14px;font-weight:500}
 h1,h2,h3,p{margin:0}
 h2{font-size:26px;line-height:1.25}
 h3{font-size:19px}
-.wrap{max-width:1160px;margin:auto;padding-inline:max(16px,3vw)}
+.wrap{max-width:1220px;margin:auto;padding-inline:max(16px,3vw)}
 .go{background:var(--lapis);border-color:var(--lapis);color:var(--on)}
 .del{color:var(--red)}
 .muted{color:var(--soft);font-size:14px}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 
-.top{background:var(--lapis);color:var(--on)}
+.top{position:relative;background:var(--lapis);color:var(--on)}
+.top::before{content:"";position:absolute;inset:0;background:var(--turq);opacity:.2;-webkit-mask:var(--star) center/54px;mask:var(--star) center/54px}
+[data-pat=off] .top::before{display:none}
+.top .wrap{position:relative}
+:root{--star:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 54 54' fill='none' stroke='%23000' stroke-width='1.6'%3E%3Crect x='14' y='14' width='26' height='26'/%3E%3Crect x='14' y='14' width='26' height='26' transform='rotate(45 27 27)'/%3E%3Cpath d='M0 27h8.6M45.400 27H54M27 0v8.600M27 45.400V54'/%3E%3C/svg%3E")}
 .bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 24px;padding-block:12px}
-.bar h1{font:700 30px/1.3 "Scheherazade New",serif}
+.bar h1{font:700 30px/1.3 var(--wf,"Scheherazade New"),serif}
 nav{display:flex;gap:4px;margin-inline-start:auto}
 nav a{color:var(--on);text-decoration:none;padding:10px 14px;border-radius:10px;font-weight:500}
 nav a[aria-current]{background:var(--on);color:var(--lapis)}
@@ -47,21 +51,31 @@ nav a[aria-current]{background:var(--on);color:var(--lapis)}
 .board .acts .fin{background:var(--on);color:var(--lapis)}
 
 ol{list-style:none;margin:0;padding:0}
-#rows{padding-block:8px 20px}
-#rows>li{display:grid;grid-template-columns:44px minmax(0,1fr) minmax(0,440px);gap:6px 18px;align-items:center;padding-block:14px;border-bottom:1.5px solid var(--line)}
+#rows{padding-block:16px;display:grid;gap:12px}
+.q{display:grid;grid-template-columns:44px minmax(0,1fr) minmax(0,300px);gap:10px 16px;align-items:center;padding:14px;background:var(--field);border:1.5px solid var(--line);border-radius:var(--r,14px)}
 .num{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--lapis);color:var(--on);font-weight:700}
-.words{font:700 34px/1.75 "Scheherazade New","Traditional Arabic",serif;display:flex;flex-wrap:wrap;gap:0 34px}
-.minus{display:grid;grid-template-columns:repeat(auto-fit,minmax(98px,1fr));gap:8px}
-.minus button{border-color:var(--red);color:var(--red);background:var(--field);padding:6px 8px;display:flex;align-items:center;justify-content:center;gap:6px;line-height:1.25;touch-action:manipulation}
+.words{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:8px;font:700 var(--ws,32px)/1.7 var(--wf,"Scheherazade New"),"Traditional Arabic",serif}
+.words span{display:grid;place-items:center;text-align:center;min-height:68px;padding:2px 6px 6px;border-radius:calc(var(--r,14px)*.7);border:1.5px solid color-mix(in srgb,var(--lapis) 38%,var(--field));background:color-mix(in srgb,var(--lapis) 5%,var(--field))}
+[data-box=line] .words span{background:none;border-color:var(--ink)}
+[data-box=main] .words span{background:var(--lapis);color:var(--on);border-color:var(--lapis)}
+[data-box=accent] .words span{background:color-mix(in srgb,var(--acc,#7fe0d8) 32%,var(--field));border-color:var(--acc,#7fe0d8)}
+.minus{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
+.minus button{border-color:var(--red);color:var(--red);background:var(--field);padding:6px 8px;display:flex;align-items:center;justify-content:center;gap:6px;line-height:1.25;touch-action:manipulation;border-radius:calc(var(--r,14px)*.7)}
 .minus button.on{background:var(--redbg)}
 .minus i{font-style:normal;font-weight:700;font-size:22px;line-height:1}
+[data-lay=under] .q,[data-lay=two] .q{grid-template-columns:44px minmax(0,1fr)}
+[data-lay=under] :is(.minus,.errs),[data-lay=two] :is(.minus,.errs){grid-column:2}
+[data-lay=two] .minus{grid-template-columns:repeat(auto-fit,minmax(96px,1fr))}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button[aria-pressed=true]{background:var(--lapis);border-color:var(--lapis);color:var(--on)}
 .errs{grid-column:2/-1;display:flex;flex-wrap:wrap;gap:8px}
 .errs:empty{display:none}
 .errs button{border:0;background:var(--redbg);color:var(--red);font-size:14px;padding:4px 12px}
 
 section{padding-block:28px 80px}
 section>.wrap{display:grid;gap:18px}
-.list>li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 18px;align-items:center;padding-block:12px;border-bottom:1.5px solid var(--line)}
+.list{display:grid;gap:10px}
+.list>li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 18px;align-items:center;padding:12px 16px;background:var(--field);border:1.5px solid var(--line);border-radius:var(--r,14px)}
 .list b{font-size:18px}
 .list .pt{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums}
 .set{display:grid;gap:12px;padding-block:8px 26px;border-bottom:1.5px solid var(--line)}
@@ -77,28 +91,45 @@ input[type=color]{padding:4px;cursor:pointer}
 #fRows{display:grid;gap:8px}
 #fRows input{height:60px;padding-block:0;font:500 22px/2.4 "Scheherazade New",serif}
 .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;align-items:start}
+[data-panel]:not(.cols){max-width:760px}
 
+.design{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:20px 36px;align-items:start}
+.stage{position:sticky;top:0;background:var(--bg);padding-block:10px;z-index:4;display:grid;gap:10px}
+#cv{display:block;width:100%;height:auto;border:1.5px solid var(--line);touch-action:none;cursor:grab}
+.tpls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tpls button{padding:5px;display:grid;gap:2px;font-size:14px}.tpls canvas{width:100%;height:auto;display:block}
+.tpls button[aria-pressed=true]{border-color:var(--ink);border-width:3px;padding:3.5px}
+input[type=range]{padding:0;border:0;background:none;accent-color:var(--lapis)}
+input[type=checkbox]{width:24px;min-height:24px;height:24px;accent-color:var(--lapis)}
+.chk{display:flex;align-items:center;gap:10px;min-height:44px}
+input[type=file]{padding:9px}
+@media(max-width:900px){.design{grid-template-columns:minmax(0,1fr)}.stage{padding-block:6px}}
 dialog{border:0;border-radius:16px;padding:18px;width:min(940px,calc(100vw - 24px));max-height:94vh;background:var(--bg);color:var(--ink)}
 dialog::backdrop{background:#0a1130c0}
 dialog img{display:block;width:100%;height:auto;margin-bottom:14px;border:1px solid var(--line)}
 #toast{position:fixed;inset-inline:16px;bottom:18px;margin:auto;width:fit-content;max-width:calc(100vw - 32px);background:#141a33;color:#fff;border:1px solid #5a679c;border-radius:12px;padding:8px 18px;display:flex;gap:14px;align-items:center;z-index:9}
 #toast button{background:none;border:0;color:var(--turq);padding-inline:6px}
+@media(min-width:901px){[data-lay=two] #rows{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}[data-lay=two] .q{height:100%;align-content:start}}
 @media(max-width:900px){
  .board .wrap{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:8px 12px}
  .score b{font-size:46px}
- #rows>li{grid-template-columns:40px minmax(0,1fr)}
- .minus,.errs{grid-column:1/-1}
+ .q,[data-lay] .q{grid-template-columns:40px minmax(0,1fr)}
+ .q :is(.minus,.errs),[data-lay] .q :is(.minus,.errs){grid-column:1/-1}
+ .minus,[data-lay=two] .minus{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
  .cols{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:520px){
  .bar{padding-block:6px}
  .bar h1{font-size:25px}
- nav{margin:0;width:100%}nav a{flex:1;text-align:center;padding:8px 4px}
+ nav{margin:0;width:100%;gap:2px}nav a{flex:1 1 auto;text-align:center;padding:8px 3px;font-size:15px}
  .board{padding-bottom:8px}
  .board label span{display:none}
  .score{gap:8px}.score b{font-size:38px}.score strong{font-size:17px}.score span{font-size:13px;gap:4px}
  .board .acts{justify-content:end;gap:6px}.board .acts button{padding:6px 10px}
- .words{font-size:29px;gap:0 22px}
+ .q{padding:10px;gap:8px 10px}
+ .words{grid-template-columns:repeat(2,minmax(0,1fr));font-size:calc(var(--ws,32px)*.9);gap:6px}
+ .words[data-n="1"],.words[data-n="2"]{grid-template-columns:minmax(0,1fr)}
+ .words span{min-height:56px}
  .minus{grid-template-columns:repeat(2,minmax(0,1fr))}
  .list>li{grid-template-columns:minmax(0,1fr) auto}.list .row{grid-column:1/-1}
  .three{gap:8px}
@@ -107,7 +138,7 @@ dialog img{display:block;width:100%;height:auto;margin-bottom:14px;border:1px so
 </head>
 <body>
 <header class="top"><div class="wrap bar"><h1>اختبارات القاعدة الرشيدية</h1>
-<nav><a href="#exam">الاختبار</a><a href="#results">النتائج</a><a href="#setup">التخصيص</a></nav></div></header>
+<nav><a href="#exam">الاختبار</a><a href="#results">النتائج</a><a href="#design">الشهادة</a><a href="#setup">التخصيص</a></nav></div></header>
 
 <main id="v-exam">
  <div class="board"><div class="wrap">
@@ -126,37 +157,77 @@ dialog img{display:block;width:100%;height:auto;margin-bottom:14px;border:1px so
  <ol id="list" class="list"></ol>
 </div></section>
 
-<section id="v-setup" hidden><div class="wrap">
- <h2>التخصيص</h2>
- <div class="cols"><div>
-  <div class="set"><h3>أنواع الناقص</h3><p class="muted">غيّر اسم الخطأ أو عدد العلامات التي ينقصها. يسري التعديل على الاختبار المفتوح، ولا يغيّر النتائج المحفوظة.</p>
-   <div id="types"></div><div class="row"><button id="addType">إضافة نوع</button></div></div>
-  <div class="set"><h3>التقديرات</h3><div class="three">
-   <label for="b0">ممتاز فوق<input id="b0" type="number" inputmode="decimal"></label>
-   <label for="b1">جيد جدًا فوق<input id="b1" type="number" inputmode="decimal"></label>
-   <label for="b2">راسب تحت<input id="b2" type="number" inputmode="decimal"></label></div>
-   <p class="muted">ما بين «راسب» و«جيد جدًا» تقديره جيد.</p></div>
-  <div class="set"><h3>ألوان الموقع والشهادة</h3><div class="pals" id="pals"></div>
-   <div class="four"><label for="c-main">اللون الرئيسي<input id="c-main" type="color"></label>
-   <label for="c-accent">لون الزخرفة والتقدير<input id="c-accent" type="color"></label>
-   <label for="c-minus">لون إشارة الناقص<input id="c-minus" type="color"></label>
-   <label for="c-bg">خلفية الصفحة<input id="c-bg" type="color"></label></div>
-   <div class="row"><button id="cReset">الألوان الأصلية</button></div></div>
+<section id="v-design" hidden><div class="wrap">
+ <h2>تصميم الشهادة</h2>
+ <div class="design"><div class="stage"><canvas id="cv" width="1754" height="1240" tabindex="0" role="img" aria-label="معاينة الشهادة. اضغط على أي نص لتعديله واسحبه لتحريكه"></canvas>
+  <div class="row"><button id="pvOk" aria-pressed="true">شهادة الناجح</button><button id="pvNo" aria-pressed="false">نتيجة الراسب</button><button id="dUndo">تراجع</button></div></div>
+ <div>
+  <div class="set"><h3>التصميم</h3><div class="tpls" id="tpls"></div></div>
+  <div class="set"><h3>تعديل عنصر</h3><p class="muted">اضغط على أي عنصر في الشهادة لتعديله، واسحبه بإصبعك أو بالفأرة لتغيير مكانه.</p>
+   <label for="elSel">العنصر<select id="elSel"></select></label>
+   <label for="elT" id="elTBox">النص<textarea id="elT" rows="2" maxlength="300"></textarea></label>
+   <p class="muted" id="elHint"></p>
+   <label for="elS">الحجم<input id="elS" type="range" min="0.4" max="2.2" step="0.05"></label>
+   <div class="four"><label for="elF">الخط<select id="elF"></select></label><label for="elC">اللون<input id="elC" type="color"></label></div>
+   <label class="chk" for="elV"><input id="elV" type="checkbox">يظهر في الشهادة</label>
+   <div class="row"><button id="elMid">توسيط أفقي</button><button id="elReset">إرجاع العنصر كما كان</button><button id="elDel" class="del">حذف العنصر</button></div></div>
+  <div class="set"><h3>إضافة</h3><div class="row"><button id="addText">إضافة نص جديد</button></div>
+   <label for="logo">شعار الحلقة أو المركز<input id="logo" type="file" accept="image/png,image/jpeg,image/webp"></label></div>
+  <div class="set"><h3>ألوان الشهادة</h3><div class="four">
+   <label for="k-main">اللون الرئيسي<input id="k-main" type="color"></label><label for="k-accent">لون الزخرفة<input id="k-accent" type="color"></label>
+   <label for="k-paper">لون الورقة<input id="k-paper" type="color"></label><label for="k-ink">لون الكتابة<input id="k-ink" type="color"></label></div>
+   <div class="row"><button id="kReset">ألوان التصميم الأصلية</button></div></div>
   <div class="set"><h3>بيانات الشهادة</h3>
    <label for="phSel">العبارة الإيمانية<select id="phSel"></select></label>
    <label for="phrase" id="phBox">اكتب عبارتك<input id="phrase" maxlength="130"></label>
    <label for="place">اسم الحلقة أو المركز<input id="place"></label>
    <label for="teacher">اسم المعلم<input id="teacher"></label></div>
+  <div class="row" style="padding-block:18px"><button id="dReset" class="del">إرجاع الشهادة كلها للأصل</button></div>
+ </div></div></div></section>
+
+<section id="v-setup" hidden><div class="wrap">
+ <h2>التخصيص</h2>
+ <div class="seg" id="seg"><button data-g="look">شكل الموقع</button><button data-g="marks">الأخطاء والتقديرات</button><button data-g="studs">الطلاب</button><button data-g="words">الكلمات</button></div>
+ <div data-panel="look"><p class="muted" style="margin-bottom:8px">هكذا سيظهر السؤال:</p><div id="demo" inert></div></div>
+ <div class="cols" data-panel="look"><div>
+  <div class="set"><h3>الخطوط والمربعات</h3>
+   <div class="four"><label for="l-wf">خط الكلمات<select id="l-wf"></select></label><label for="l-uf">خط الموقع<select id="l-uf"></select></label></div>
+   <label for="l-ws">حجم الكلمات<input id="l-ws" type="range" min="22" max="48" step="1"></label>
+   <label for="l-r">استدارة الزوايا<input id="l-r" type="range" min="0" max="28" step="1"></label>
+   <div class="four"><label for="l-box">شكل مربعات الكلمات<select id="l-box"></select></label><label for="l-lay">توزيع الأسئلة<select id="l-lay"></select></label></div>
+   <label class="chk" for="l-pat"><input id="l-pat" type="checkbox">زخرفة النجوم في أعلى الموقع</label></div>
  </div><div>
+  <div class="set"><h3>ألوان الموقع</h3><div class="pals" id="pals"></div>
+   <div class="four"><label for="c-main">اللون الرئيسي<input id="c-main" type="color"></label>
+   <label for="c-accent">لون الزخرفة والتقدير<input id="c-accent" type="color"></label>
+   <label for="c-minus">لون إشارة الناقص<input id="c-minus" type="color"></label>
+   <label for="c-bg">خلفية الصفحة<input id="c-bg" type="color"></label></div>
+   <div class="row"><button id="cReset">الألوان الأصلية</button></div></div>
+  <div class="set"><h3>عناوين الموقع وأزراره</h3><div class="four" id="texts"></div></div>
+  <div class="row" style="padding-block:14px"><button id="lReset" class="del">إرجاع شكل الموقع للأصل</button></div>
+ </div></div>
+ <div class="cols" data-panel="marks"><div>
+  <div class="set"><h3>أنواع الناقص</h3><p class="muted">غيّر اسم الخطأ أو عدد العلامات التي ينقصها. يسري التعديل على الاختبار المفتوح، ولا يغيّر النتائج المحفوظة.</p>
+   <div id="types"></div><div class="row"><button id="addType">إضافة نوع</button></div></div>
+ </div><div>
+  <div class="set"><h3>التقديرات</h3><div class="three">
+   <label for="b0">ممتاز فوق<input id="b0" type="number" inputmode="decimal"></label>
+   <label for="b1">جيد جدًا فوق<input id="b1" type="number" inputmode="decimal"></label>
+   <label for="b2">راسب تحت<input id="b2" type="number" inputmode="decimal"></label></div>
+   <p class="muted">ما بين «راسب» و«جيد جدًا» تقديره جيد.</p></div>
+ </div></div>
+ <div data-panel="studs">
   <div class="set"><h3>الطلاب</h3>
    <label for="names">أضف طالبًا، أو عدة طلاب كل اسم في سطر<textarea id="names" rows="3"></textarea></label>
    <div class="row"><button id="addStu" class="go">إضافة</button></div><div id="students"></div></div>
+ </div>
+ <div data-panel="words">
   <div class="set"><h3 id="wordsH">كلمات النماذج</h3>
    <label for="fSel">النموذج<select id="fSel"></select></label>
    <p class="muted">عدّل أي كلمة في مكانها، ويُحفظ التعديل عندما تخرج من الخانة. افصل بين الكلمات بعلامة |</p>
    <div id="fRows"></div>
    <div class="row"><button id="fNew">إضافة نموذج جديد</button><button id="fReset" class="del">استرجاع النص الأصلي</button></div></div>
- </div></div>
+ </div>
  <p class="muted" id="status"></p>
 </div></section>
 
@@ -164,7 +235,7 @@ dialog img{display:block;width:100%;height:auto;margin-bottom:14px;border:1px so
  <label for="oneName">اسم الطالب<input id="oneName" autocomplete="off"></label>
  <div class="row"><button class="go">إضافة</button><button type="button" data-close>إلغاء</button></div></form></dialog>
 <dialog id="cert" aria-label="شهادة الطالب"><img id="certImg" alt=""><label for="cPh" style="margin-bottom:14px">العبارة على هذه الشهادة<select id="cPh"></select></label><div class="row">
- <button id="save" class="go">تنزيل الشهادة</button><button id="next">اختبار جديد</button><button data-close>إغلاق</button></div>
+ <button id="save" class="go">تنزيل الشهادة</button><button id="next">اختبار جديد</button><button id="toDesign">تعديل التصميم</button><button data-close>إغلاق</button></div>
  <p class="muted" id="certNote" style="margin-top:10px"></p></dialog>
 <div id="toast" role="status" hidden></div>
 
@@ -375,7 +446,7 @@ const FORMS=[
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const r2=n=>Math.round(n*100)/100;
-const DEF={types:[{id:'t1',n:'تشكيل',v:1},{id:'t2',n:'تهجئة',v:1},{id:'t3',n:'درج',v:1},{id:'t4',n:'حركات',v:1}],bands:[95,90,80],teacher:'',place:'',phrase:'',colors:null};
+const DEF={types:[{id:'t1',n:'تشكيل',v:1},{id:'t2',n:'تهجئة',v:1},{id:'t3',n:'درج',v:1},{id:'t4',n:'حركات',v:1}],bands:[95,90,80],teacher:'',place:'',phrase:'',colors:null,cert:null,look:null};
 const PH=['بارك الله فيك، وجعل القرآن نور قلبك ورفيق دربك','جعلك الله من أهل القرآن، ونفع بك وأقرّ بك عين والديك','﴿ وَقُل رَّبِّ زِدْنِي عِلْمًا ﴾ [طه: 114]','﴿ يَرْفَعِ اللَّهُ الَّذِينَ آمَنُوا مِنكُمْ وَالَّذِينَ أُوتُوا الْعِلْمَ دَرَجَاتٍ ﴾ [المجادلة: 11]','قال رسول الله ﷺ: «خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ» رواه البخاري'];
 const PHF='أعانك الله ويسّر لك، ومن سار على الدرب بصبر وصل بإذن الله';
 const C0={main:'#1b3a8c',accent:'#7fe0d8',minus:'#c8331f',bg:'#ffffff'};
@@ -394,6 +465,18 @@ function paint(o){
   set('--lapis',o.main);set('--on',on);set('--turq',legible(o.accent,o.main,3.5));set('--failc',legible('#ffc2b5',o.main,3.5));
   set('--bg',o.bg);set('--ink',ink);set('--soft',mix(ink,o.bg,.3));set('--line',mix(o.bg,ink,.18));set('--field',field);
   set('--red',legible(o.minus,rb,4.5));set('--redbg',rb);set('color-scheme',dark?'dark':'light');
+}
+const TX={title:'اختبارات القاعدة الرشيدية',exam:'الاختبار',results:'النتائج',design:'الشهادة',setup:'التخصيص',undo:'تراجع',fin:'إنهاء','ممتاز':'ممتاز','جيد جدًا':'جيد جدًا','جيد':'جيد','راسب':'راسب'};
+const TXL={title:'اسم الموقع',exam:'صفحة الاختبار',results:'صفحة النتائج',design:'صفحة الشهادة',setup:'صفحة التخصيص',undo:'زر التراجع',fin:'زر الإنهاء','ممتاز':'تقدير ممتاز','جيد جدًا':'تقدير جيد جدًا','جيد':'تقدير جيد','راسب':'تقدير راسب'};
+const L0={wf:'naskh',uf:'plex',ws:32,r:14,box:'soft',lay:'side',pat:1};
+const BOX={soft:'مربع هادئ',line:'إطار واضح',main:'ممتلئ باللون الرئيسي',accent:'ممتلئ بلون الزخرفة'},LAY={side:'الناقص بجانب الكلمات',under:'الناقص تحت الكلمات',two:'بطاقات على عمودين'};
+const look=()=>({...L0,...(conf().look||{})});
+const tx=k=>conf().look?.t?.[k]||TX[k];
+function paintLook(l=look()){
+  const e=document.documentElement,fam=k=>(FONTS[k]||FONTS.naskh)[1].split(',')[0];
+  e.style.setProperty('--wf',fam(l.wf));e.style.setProperty('--uf',fam(l.uf));e.style.setProperty('--ws',(+l.ws||32)+'px');e.style.setProperty('--r',(l.r>=0?+l.r:14)+'px');
+  e.dataset.box=BOX[l.box]?l.box:'soft';e.dataset.lay=LAY[l.lay]?l.lay:'side';e.dataset.pat=l.pat?'on':'off';e.style.setProperty('--acc',cols().accent);
+  document.querySelector('h1').textContent=tx('title');document.querySelectorAll('nav a').forEach(a=>a.textContent=tx(a.getAttribute('href').slice(1)));$('undo').textContent=tx('undo');
 }
 const cols=()=>okHex(conf().colors)?conf().colors:C0;
 
@@ -479,21 +562,22 @@ function swap(change){            /* another student or form while marks exist *
 /* ---- drawing ---- */
 const opts=(a,sel)=>a.map(([v,t])=>`<option value="${esc(v)}"${v===sel?' selected':''}>${esc(t)}</option>`).join('');
 const studs=()=>Object.entries(D.students).sort((a,b)=>a[1].n.localeCompare(b[1].n,'ar'));
+const wordsHTML=a=>`<div class="words" data-n="${a.length}" style="--n:${Math.max(1,Math.min(4,a.length))}">${a.map(w=>`<span>${esc(w)}</span>`).join('')}</div>`;
 function rowHTML(q){
   const c=conf(),mine=cur.errs.map((e,i)=>({...e,i})).filter(e=>e.q===q);
-  return `<span class="num">${q+1}</span><div class="words">${(rowsOf(cur.form)[q]||[]).map(w=>`<span>${esc(w)}</span>`).join('')}</div>
+  return `<span class="num">${q+1}</span>${wordsHTML(rowsOf(cur.form)[q]||[])}
   <div class="minus">${c.types.map(t=>`<button data-q="${q}" data-t="${esc(t.id)}" class="${mine.some(e=>e.t===t.id)?'on':''}" aria-label="ناقص ${esc(t.v)}، خطأ ${esc(t.n)}، سؤال ${q+1}"><i>−</i>${esc(t.n)}</button>`).join('')}</div>
   <div class="errs">${mine.map(e=>`<button data-rm="${e.i}" aria-label="إلغاء خطأ ${esc(e.n)}">${esc(e.n)} <bdi dir="ltr">−${esc(e.v)}</bdi> ✕</button>`).join('')}</div>`;
 }
 function renderScore(){
   const p=score(cur),g=gradeOf(p);
-  $('pts').textContent=p;$('grade').textContent=g;$('score').classList.toggle('fail',g==='راسب');
-  $('undo').disabled=!cur.errs.length;$('fin').textContent=cur.done?'الشهادة':'إنهاء';
+  $('pts').textContent=p;$('grade').textContent=tx(g);$('score').classList.toggle('fail',g==='راسب');
+  $('undo').disabled=!cur.errs.length;$('fin').textContent=cur.done?'الشهادة':tx('fin');
 }
 function renderExam(){
   $('stu').innerHTML=opts([['','اختر الطالب'],...studs().map(([i,s])=>[i,s.n]),...(cur.sid&&!D.students[cur.sid]?[[cur.sid,nameOf(cur)]]:[]),['+','إضافة طالب…']],cur.sid);
   $('form').innerHTML=opts(formKeys().map(k=>[k,'النموذج '+k]),cur.form);
-  $('rows').innerHTML=rowsOf(cur.form).map((_,q)=>`<li>${rowHTML(q)}</li>`).join('');
+  $('rows').innerHTML=rowsOf(cur.form).map((_,q)=>`<li class="q">${rowHTML(q)}</li>`).join('');
   renderScore();
 }
 function patch(q){const li=$('rows').children[q],f=document.activeElement,t=li.contains(f)&&f.dataset.t;
@@ -503,13 +587,23 @@ function renderResults(){
   $('filter').innerHTML=opts([['','كل الطلاب'],...studs().map(([i,s])=>[i,s.n])],f);
   const a=Object.values(D.exams).filter(e=>!f||e.sid===f).sort((x,y)=>y.at-x.at);
   $('list').innerHTML=a.map(e=>`<li><div><b>${esc(nameOf(e))}</b><div class="muted">النموذج ${esc(e.form)}، <bdi>${dateOf(e.at)}</bdi>، عدد الأخطاء ${e.errs.length}</div></div>
-   <div><span class="pt">${score(e)}</span> ${e.done?esc(gr(e)):'غير مكتمل'}</div>
+   <div><span class="pt">${score(e)}</span> ${e.done?esc(tx(gr(e))):'غير مكتمل'}</div>
    <div class="row">${e.done?`<button data-cert="${esc(e.id)}" class="go">الشهادة</button><button data-open="${esc(e.id)}">تعديل</button>`:`<button data-open="${esc(e.id)}" class="go">متابعة</button>`}<button data-drop="${esc(e.id)}" class="del">حذف</button></div></li>`).join('')
    ||'<li><p>لا توجد نتائج بعد. اختبر طالبًا ثم اضغط «إنهاء» لتظهر نتيجته هنا.</p></li>';
 }
+let grp='look';
+function showGrp(g){grp=g;document.querySelectorAll('[data-panel]').forEach(p=>p.hidden=p.dataset.panel!==g);document.querySelectorAll('[data-g]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===g))}
+const pickLook=()=>({...look(),wf:$('l-wf').value,uf:$('l-uf').value,ws:+$('l-ws').value,r:+$('l-r').value,box:$('l-box').value,lay:$('l-lay').value,pat:$('l-pat').checked?1:0});
+function renderLook(){
+  const l=look(),F=Object.entries(FONTS).map(([k,v])=>[k,v[0]]);
+  $('l-wf').innerHTML=opts(F,l.wf);$('l-uf').innerHTML=opts(F,l.uf);$('l-ws').value=l.ws;$('l-r').value=l.r;$('l-box').innerHTML=opts(Object.entries(BOX),l.box);$('l-lay').innerHTML=opts(Object.entries(LAY),l.lay);$('l-pat').checked=!!l.pat;
+  $('texts').innerHTML=Object.keys(TX).map((k,i)=>`<label for="lt-${i}">${TXL[k]}<input id="lt-${i}" data-lt="${k}" maxlength="40" value="${esc(tx(k))}"></label>`).join('');
+  $('demo').innerHTML=`<div class="q"><span class="num">1</span>${wordsHTML(rowsOf('1')[0]||[])}<div class="minus">${conf().types.map(t=>`<button><i>−</i>${esc(t.n)}</button>`).join('')}</div></div>`;
+  document.querySelectorAll('[data-panel=look] :is(input,select,button)').forEach(x=>x.disabled=!mode.conf);
+}
 function renderSetup(force){
   if(!force&&$('v-setup').contains(document.activeElement)&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;
-  const c=conf(),off=mode.conf?'':'disabled';
+  const c=conf(),off=mode.conf?'':'disabled';renderLook();showGrp(grp);
   $('types').innerHTML=c.types.map(t=>`<div class="type"><label>اسم الخطأ<input id="tn-${esc(t.id)}" data-tn="${esc(t.id)}" value="${esc(t.n)}" ${off}></label><label>ينقص<input id="tv-${esc(t.id)}" data-tv="${esc(t.id)}" type="number" inputmode="decimal" min="0.25" step="0.25" value="${esc(t.v)}" ${off}></label><button data-td="${esc(t.id)}" class="del" ${off||(c.types.length<2?'disabled':'')}>حذف</button></div>`).join('');
   c.bands.forEach((b,i)=>$('b'+i).value=b);$('place').value=c.place;$('teacher').value=c.teacher;
   const k=cols();for(const x in C0)$('c-'+x).value=k[x];
@@ -524,60 +618,195 @@ function renderSetup(force){
 }
 function renderAll(){
   if(!/^c-/.test(document.activeElement?.id))paint(conf().colors);
+  if(!/^l-/.test(document.activeElement?.id))paintLook();
   if(!cur.errs.length||view!=='exam'||!$('stu').options.length||document.activeElement===document.body)renderExam();
-  renderResults();renderSetup();
+  renderResults();renderSetup();renderDesign();
 }
-function show(v){view=['exam','results','setup'].includes(v)?v:'exam';
-  for(const k of['exam','results','setup'])$('v-'+k).hidden=k!==view;
+function show(v){view=['exam','results','design','setup'].includes(v)?v:'exam';
+  for(const k of['exam','results','design','setup'])$('v-'+k).hidden=k!==view;
   document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')==='#'+view?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
-  if(view==='exam')renderExam();if(view==='results')renderResults();if(view==='setup')renderSetup(true);scrollTo(0,0)}
+  if(view==='exam')renderExam();if(view==='results')renderResults();if(view==='setup')renderSetup(true);if(view==='design'){renderSetup(true);renderDesign(true)}scrollTo(0,0)}
 addEventListener('hashchange',()=>show(location.hash.slice(1)));
 let tt;
 function toast(m,act){const t=$('toast');t.textContent=m;if(act){const b=document.createElement('button');b.textContent=act[0];b.onclick=()=>{t.hidden=true;act[1]()};t.append(b)}
   t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,act?7000:3500)}
 
 /* ---- certificate ---- */
-const phraseOf=e=>e.phrase||(gr(e)==='راسب'?PHF:conf().phrase||PH[0]);
-async function drawCert(e){
-  const U='"IBM Plex Sans Arabic",Tahoma,sans-serif',N='"Scheherazade New","Traditional Arabic",serif';
-  try{await Promise.race([Promise.all([`700 90px ${N}`,`500 40px ${N}`,`700 40px ${U}`,`400 30px ${U}`].map(f=>document.fonts.load(f,'شهادة 100'))),new Promise(r=>setTimeout(r,4000))])}catch{}
-  const W=1754,H=1240,cv=document.createElement('canvas');cv.width=W;cv.height=H;
-  const g=cv.getContext('2d'),c=conf(),p=score(e),gd=gr(e),fail=gd==='راسب',K=cols(),M=K.main,A=K.accent,onM=onOf(M),lap=legible(M,'#ffffff',4.5),sealC=fail?'#8a2a1c':M,onS=onOf(sealC);
-  const star=(x,y,r,fill,rot=0)=>{g.save();g.translate(x,y);g.rotate(rot);g.fillStyle=fill;g.beginPath();
-    for(let i=0;i<16;i++){const a=i*Math.PI/8,q=i%2?r*.765:r;g[i?'lineTo':'moveTo'](Math.cos(a)*q,Math.sin(a)*q)}g.closePath();g.fill();g.restore()};
-  const txt=(s,x,y,f,col,max=1300,al='center')=>{g.font=f;g.fillStyle=col;g.textAlign=al;g.direction='rtl';g.textBaseline='middle';
-    let z=parseInt(f.match(/(\d+)px/)[1]);while(g.measureText(s).width>max&&z>18){z-=2;g.font=f.replace(/\d+px/,z+'px')}g.fillText(s,x,y)};
-  g.fillStyle=M;g.fillRect(0,0,W,H);
-  /* tile border */
-  const S=62,nx=Math.round(W/S),ny=Math.round(H/S),sx=W/nx,sy=H/ny;
-  for(let i=0;i<nx;i++)for(let j=0;j<ny;j++)if(!i||!j||i===nx-1||j===ny-1){const x=(i+.5)*sx,y=(j+.5)*sy;star(x,y,25,A);star(x,y,15,M);star(x,y,7,onM)}
-  g.fillStyle='#fff';g.fillRect(74,74,W-148,H-148);
-  g.strokeStyle=A;g.lineWidth=4;g.strokeRect(92,92,W-184,H-184);
-  const ink='#141a33',soft='#586080';
-  if(c.place)txt(c.place,W/2,140,`500 32px ${U}`,soft);
-  txt(fail?'نتيجة اختبار':'شهادة تقدير',W/2,228,`700 108px ${N}`,lap);
-  txt(fail?'نتيجة اختبار القاعدة الرشيدية للطالب':'تُمنح هذه الشهادة للطالب',W/2,322,`400 34px ${U}`,ink);
-  txt(nameOf(e),W/2,436,`700 96px ${N}`,ink,1350);
-  g.fillStyle=A;g.fillRect(W/2-260,500,520,4);
-  txt((fail?'في ':'لاجتياز اختبار القاعدة الرشيدية، ')+'النموذج '+e.form,W/2,546,`400 34px ${U}`,ink);
-  txt(phraseOf(e),W/2,622,`700 56px ${N}`,lap,1440);
-  star(W/2,820,146,A,Math.PI/8);star(W/2,820,128,sealC);
-  g.direction='ltr';txt(String(p),W/2,808,`700 88px ${U}`,onS,172);txt('من 100',W/2,870,`500 28px ${U}`,onS);
-  txt('التقدير',W/2+440,765,`400 34px ${U}`,soft,400);txt(gd,W/2+440,832,`700 64px ${U}`,fail?'#a53220':lap,420);
-  const by={};e.errs.forEach(x=>by[x.n]=(by[x.n]||0)+1);
-  const L=Object.entries(by).slice(0,5);
-  txt(L.length?'الأخطاء':'بلا أخطاء',W/2-440,L.length?800-L.length*24-6:800,`${L.length?400:700} ${L.length?34:44}px ${U}`,L.length?soft:lap,400);
-  L.forEach(([n,k],i)=>txt(n+': '+k,W/2-440,800-L.length*24+48+i*48,`500 34px ${U}`,ink,400));
-  const foot=(x,a,b)=>{txt(a,x,1012,`400 30px ${U}`,soft,420);if(b)txt(b,x,1066,`700 38px ${U}`,ink,430);else{g.fillStyle='#b9c1da';g.fillRect(x-150,1086,300,3)}};
-  foot(W/2+480,'المعلم',c.teacher);foot(W/2,'التاريخ','\u200e'+dateOf(e.at));foot(W/2-480,'التوقيع','');
-  return cv;
+const U='"IBM Plex Sans Arabic",Tahoma,sans-serif',W=1754,H=1240;
+const FONTS={naskh:['نسخ شهرزاد','"Scheherazade New","Traditional Arabic",serif'],amiri:['أميري','Amiri,"Traditional Arabic",serif'],ruqaa:['رقعة','"Aref Ruqaa",serif'],kufi:['كوفي','"Reem Kufi",sans-serif'],cairo:['القاهرة','Cairo,sans-serif'],plex:['بسيط',U]};
+const TPL={tiles:'زخرفة نجوم',classic:'إطار المصحف',mihrab:'محراب',band:'مشربية',mosque:'مسجد',night:'ليلة رمضان'};
+const EL={place:{l:'اسم الحلقة',y:140,z:32,w:500,c:'soft',m:900},
+ title:{l:'العنوان',y:228,z:108,w:700,F:'naskh',c:'main',m:1200,t:'شهادة تقدير',f:'نتيجة اختبار'},
+ intro:{l:'سطر التقديم',y:322,z:34,w:400,t:'تُمنح هذه الشهادة للطالب',f:'نتيجة اختبار القاعدة الرشيدية للطالب'},
+ name:{l:'اسم الطالب',y:436,z:96,w:700,F:'naskh',m:1300,t:'{الطالب}'},
+ rule:{l:'الخط تحت الاسم',k:'line',y:502,z:260,c:'accent'},
+ body:{l:'سبب الشهادة',y:546,z:34,w:400,t:'لاجتياز اختبار القاعدة الرشيدية، النموذج {النموذج}',f:'في النموذج {النموذج}'},
+ phrase:{l:'العبارة الإيمانية',y:622,z:56,w:700,F:'naskh',c:'main',m:1440},
+ seal:{l:'العلامة',k:'seal',y:820,z:146,t:'من 100'},
+ grade:{l:'التقدير',k:'pair',dx:440,y:800,z:34,q:64,c:'main',t:'التقدير'},
+ errs:{l:'الأخطاء',k:'errs',dx:-440,y:800,z:34,t:'الأخطاء'},
+ teacher:{l:'المعلم',k:'pair',dx:480,y:1040,z:30,q:38,t:'المعلم'},
+ date:{l:'التاريخ',k:'pair',y:1040,z:30,q:38,t:'التاريخ'},
+ sign:{l:'التوقيع',k:'pair',dx:-480,y:1040,z:30,q:38,t:'التوقيع'},
+ logo:{l:'الشعار',k:'img',dx:620,y:225,z:85}};
+const POS={band:{seal:{x:1549,y:620},grade:{dx:230},errs:{dx:-230},teacher:{dx:400},sign:{dx:-400},phrase:{m:1180},name:{m:1180},title:{m:1100},logo:{dx:-480}},
+ mihrab:{logo:{dx:-560,y:500},place:{y:158,m:360},title:{y:248,z:94,m:760},intro:{y:332}},night:{logo:{dx:-600,y:500}},mosque:{logo:{dx:-620,y:230}}};
+const design=()=>{const d=conf().cert||{};return{tpl:TPL[d.tpl]?d.tpl:'tiles',colors:d.colors||null,els:d.els||{}}};
+const certCols=d=>{const s=cols(),n=d.tpl==='night',k={main:n?'#ffd479':s.main,accent:n?'#7f93e6':s.accent,paper:n?'#101b4a':'#ffffff',...(d.colors||{})};return{...k,ink:d.colors?.ink||onOf(k.paper)}};
+const spec=(d,id)=>{const o=d.els[id]||{},b={...(EL[id]||{l:'نص مضاف',y:985,z:34,w:500,m:1400,t:'اكتب النص هنا'}),...(POS[d.tpl]?.[id]||{})};
+  return{...b,id,o,x:o.x??b.x??(d.tpl==='band'?690:W/2)+(b.dx||0),y:o.y??b.y,s:o.s||1,F:o.F||b.F||'plex',m:b.m||1300,hide:!!o.h}};
+const order=d=>[...Object.keys(EL),...Object.keys(d.els).filter(k=>!EL[k]&&k[0]==='x').sort()];
+const isFail=e=>gr(e)==='راسب';
+const rawText=(sp,e)=>{const fail=isFail(e),o=sp.o;
+  if(sp.id==='place')return conf().place;
+  if(sp.id==='phrase')return e.phrase||(fail?o.f??PHF:conf().phrase||PH[0]);
+  return fail?o.f??sp.f??o.t??sp.t??'':o.t??sp.t??''};
+const fill=(t,e)=>String(t).replace(/\{(الطالب|العلامة|التقدير|النموذج|التاريخ)\}/g,(_,k)=>({'الطالب':nameOf(e),'العلامة':score(e),'التقدير':tx(gr(e)),'النموذج':e.form,'التاريخ':dateOf(e.at)})[k]);
+const phraseOf=e=>rawText(spec(design(),'phrase'),e);
+let logoImg=null,logoSrc='';
+async function syncLogo(){const v=D.conf.logo?.src||'';if(v===logoSrc)return;logoSrc=v;logoImg=null;
+  if(/^data:image\/(png|jpeg|webp);base64,/.test(v)){const i=new Image();i.src=v;try{await i.decode();if(v===logoSrc)logoImg=i}catch{}}}
+const starAt=(g,x,y,r,fill,rot=0)=>{g.save();g.translate(x,y);g.rotate(rot);g.fillStyle=fill;g.beginPath();
+  for(let i=0;i<16;i++){const a=i*Math.PI/8,q=i%2?r*.765:r;g[i?'lineTo':'moveTo'](Math.cos(a)*q,Math.sin(a)*q)}g.closePath();g.fill();g.restore()};
+function paintBack(g,tpl,K){
+  const M=K.main,A=K.accent,P=K.paper,box=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,y,w,h)},st=(x,y,r,c,q)=>starAt(g,x,y,r,c,q);
+  const frame=(i,w,c)=>{g.strokeStyle=c;g.lineWidth=w;g.strokeRect(i,i,W-2*i,H-2*i)};
+  box(0,0,W,H,P);
+  if(tpl==='tiles'){box(0,0,W,H,M);const nx=28,ny=20,sx=W/nx,sy=H/ny;
+    for(let i=0;i<nx;i++)for(let j=0;j<ny;j++)if(!i||!j||i===nx-1||j===ny-1){const x=(i+.5)*sx,y=(j+.5)*sy;st(x,y,25,A);st(x,y,15,M);st(x,y,7,onOf(M))}
+    box(74,74,W-148,H-148,P);frame(92,4,A)}
+  if(tpl==='classic'){frame(44,16,M);frame(66,4,A);frame(104,3,M);
+    for(const[x,y]of[[104,104],[W-104,104],[104,H-104],[W-104,H-104]]){g.fillStyle=P;g.beginPath();g.arc(x,y,72,0,7);g.fill();st(x,y,62,M);st(x,y,48,P);st(x,y,40,A);st(x,y,18,M)}
+    for(const y of[104,H-104]){box(W/2-70,y-20,140,40,P);for(const k of[-42,0,42])st(W/2+k,y,k?11:19,k?A:M)}}
+  if(tpl==='mihrab'){box(0,0,W,H,M);for(let y=45,j=0;y<H;y+=78,j++)for(let x=(j%2)*45+20;x<W;x+=90){st(x,y,17,mix(M,A,.55));st(x,y,9,M)}
+    const arch=i=>{g.beginPath();g.moveTo(70+i,H-60-i);g.lineTo(70+i,470);g.bezierCurveTo(70+i,250+i,330,190+i,560,150+i);g.bezierCurveTo(720,122+i,820,92+i,W/2,34+i);
+      g.bezierCurveTo(W-820,92+i,W-720,122+i,W-560,150+i);g.bezierCurveTo(W-330,190+i,W-70-i,250+i,W-70-i,470);g.lineTo(W-70-i,H-60-i);g.closePath()};
+    arch(0);g.fillStyle=A;g.fill();arch(14);g.fillStyle=P;g.fill();arch(30);g.strokeStyle=M;g.lineWidth=3;g.stroke()}
+  if(tpl==='band'){box(W-410,0,410,H,M);const L=mix(M,A,.5);g.save();g.beginPath();g.rect(W-410,0,410,H);g.clip();g.strokeStyle=L;g.lineWidth=5;
+    for(let y=0,j=0;y<=H+82;y+=82,j++)for(let x=W-410;x<=W+82;x+=82){st(x,y,34,L);st(x,y,25,M);st(x,y,11,L);g.beginPath();g.moveTo(x+31,y);g.lineTo(x+51,y);g.moveTo(x,y+31);g.lineTo(x,y+51);g.stroke();st(x+41,y+41,13,L)}
+    g.restore();g.fillStyle=M;g.beginPath();g.arc(W-205,620,184,0,7);g.fill();box(W-428,0,10,H,A);frame(1,2,M);
+    box(40,40,W-508,3,A);box(40,H-43,W-508,3,A);box(40,40,3,H-80,A);for(const y of[41,H-42])st(41,y,20,A)}
+  if(tpl==='mosque'){const far=mix(P,A,.38),near=mix(P,M,.16);
+    const dome=(x,y,q,c)=>{g.fillStyle=c;g.beginPath();g.moveTo(x-q,y);g.bezierCurveTo(x-q*1.25,y-q*.75,x-q*.35,y-q*1.05,x,y-q*1.5);g.bezierCurveTo(x+q*.35,y-q*1.05,x+q*1.25,y-q*.75,x+q,y);g.closePath();g.fill();g.fillRect(x-2.5,y-q*1.5-34,5,40);
+      g.beginPath();g.arc(x,y-q*1.5-46,14,0,7);g.fill();g.fillStyle=P;g.beginPath();g.arc(x+6,y-q*1.5-50,12,0,7);g.fill()};
+    const tower=(x,t,w,c)=>{g.fillStyle=c;g.fillRect(x-w/2,t,w,H-t);g.fillRect(x-w*.85,t+70,w*1.7,14);g.fillRect(x-w*.85,t+230,w*1.7,14);g.beginPath();g.moveTo(x-w*.62,t);g.lineTo(x,t-90);g.lineTo(x+w*.62,t);g.closePath();g.fill();g.fillRect(x-2,t-120,4,34)};
+    tower(150,520,44,far);tower(W-150,520,44,far);dome(330,1000,120,far);dome(W-330,1000,120,far);g.fillStyle=far;g.fillRect(172,1000,W-344,H);
+    dome(W/2,1000,250,near);g.fillStyle=near;g.fillRect(W/2-300,1000,600,H);
+    box(0,H-78,W,78,M);for(let x=W/2%62;x<W;x+=62){st(x,H-39,20,A);st(x,H-39,12,M)}
+    box(0,0,W,58,M);for(let x=W/2%62;x<W;x+=62){st(x,29,17,A);st(x,29,10,M)}
+    g.fillStyle=A;for(let x=W/2%62-31;x<W+62;x+=62){g.beginPath();g.moveTo(x-31,58);g.quadraticCurveTo(x-6,70,x,96);g.quadraticCurveTo(x+6,70,x+31,58);g.fill()}}
+  if(tpl==='night'){for(let i=0;i<90;i++){const x=(i*733+91)%W,y=(i*397+53)%H;g.globalAlpha=.25+(i%5)*.12;g.fillStyle=onOf(P);g.beginPath();g.arc(x,y,1.5+(i%3),0,7);g.fill()}g.globalAlpha=1;
+    frame(40,3,M);
+    const lamp=(x,l,k)=>{g.strokeStyle=M;g.lineWidth=3;g.beginPath();g.moveTo(x,40);g.lineTo(x,l);g.stroke();g.save();g.translate(x,l);g.scale(k,k);g.fillStyle=M;
+      g.beginPath();g.moveTo(0,-6);g.quadraticCurveTo(34,18,44,52);g.lineTo(-44,52);g.quadraticCurveTo(-34,18,0,-6);g.fill();
+      g.beginPath();g.moveTo(-44,60);g.lineTo(44,60);g.lineTo(34,160);g.lineTo(-34,160);g.closePath();g.fill();g.fillRect(-26,168,52,12);
+      g.fillStyle=P;g.beginPath();g.moveTo(-20,148);g.lineTo(-20,100);g.quadraticCurveTo(-18,80,0,70);g.quadraticCurveTo(18,80,20,100);g.lineTo(20,148);g.fill();g.restore();st(x,l+k*118,k*16,M)};
+    lamp(150,130,1.05);lamp(290,70,.8);
+    g.fillStyle=M;g.beginPath();g.arc(W-220,210,95,0,7);g.fill();g.fillStyle=P;g.beginPath();g.arc(W-256,190,82,0,7);g.fill();st(W-262,196,24,M,.2);
+    for(const x of[150,W-150])st(x,H-140,34,mix(P,M,.5))}
 }
+let backKey='',backCv=null;
+function renderCert(g,e,d){
+  const K=certCols(d),key=JSON.stringify([d.tpl,K]),P=K.paper,fail=isFail(e),boxes={};
+  if(key!==backKey){backCv=document.createElement('canvas');backCv.width=W;backCv.height=H;paintBack(backCv.getContext('2d'),d.tpl,K);backKey=key}
+  g.setTransform(1,0,0,1,0,0);g.drawImage(backCv,0,0);
+  const main=legible(K.main,P,4.5),soft=mix(K.ink,P,.35),bad=legible('#a53220',P,4.5),role={main,soft,ink:K.ink,accent:K.accent};
+  const line=(s,x,y,z,w,F,col,max,dir='rtl')=>{const fam=FONTS[F]?.[1]||U;g.fillStyle=col;g.textAlign='center';g.textBaseline='middle';g.direction=dir;g.font=`${w} ${z}px ${fam}`;
+    while(g.measureText(s).width>max&&z>14){z-=2;g.font=`${w} ${z}px ${fam}`}g.fillText(s,x,y);return g.measureText(s).width};
+  for(const id of order(d)){
+    const p=spec(d,id);if(p.hide)continue;
+    const {x,y,s,F,k}=p,col=p.o.c||role[p.c]||K.ink;let w=0,h=0,cy=y;
+    if(!k){const L=fill(rawText(p,e),e).split('\n'),z=p.z*s,gap=z*1.35;if(!L.join('').trim())continue;
+      L.forEach((t,i)=>w=Math.max(w,line(t,x,y+i*gap,z,p.w,F,col,p.m*Math.max(1,Math.min(s,1.1)))));h=z*1.2+(L.length-1)*gap;cy=y+(L.length-1)*gap/2}
+    if(k==='line'){w=p.z*2*s;h=24;g.fillStyle=col;g.fillRect(x-w/2,y-2,w,4)}
+    if(k==='img'){if(!logoImg)continue;const q=2*p.z*s/Math.max(logoImg.width,logoImg.height);w=logoImg.width*q;h=logoImg.height*q;g.drawImage(logoImg,x-w/2,y-h/2,w,h)}
+    if(k==='seal'){const r=p.z*s,c=p.o.c||(fail?'#8a2a1c':K.main),on=onOf(c),round=d.tpl==='band';
+      if(round){for(const[q,f]of[[r,K.accent],[r*.9,c]]){g.fillStyle=f;g.beginPath();g.arc(x,y,q,0,7);g.fill()}g.strokeStyle=on;g.lineWidth=2;g.beginPath();g.arc(x,y,r*.82,0,7);g.stroke()}
+      else{starAt(g,x,y,r,K.accent,Math.PI/8);starAt(g,x,y,r*.877,c)}
+      line(String(score(e)),x,y-r*.08,r*.6,700,F,on,r*1.18,'ltr');line(fill(rawText(p,e),e),x,y+r*.34,r*.19,500,F,on,r*1.1);w=h=r*2}
+    if(k==='pair'){const v=id==='grade'?tx(gr(e)):id==='teacher'?conf().teacher:id==='date'?'\u200e'+dateOf(e.at):'',z=p.z*s,q=p.q*s,gap=(z+q)*.75;
+      const c=p.o.c||(id==='grade'?(fail?bad:main):K.ink);w=line(fill(rawText(p,e),e),x,y-gap/2,z,400,F,soft,440*s);
+      if(v)w=Math.max(w,line(v,x,y+gap/2,q,700,F,c,440*s));else{g.fillStyle=soft;g.fillRect(x-150*s,y+gap/2+20*s,300*s,3);w=300*s}h=gap+q*1.3}
+    if(k==='errs'){const by={};e.errs.forEach(t=>by[t.n]=(by[t.n]||0)+1);const L=Object.entries(by).slice(0,5),z=p.z*s,c=p.o.c||K.ink,gap=z*1.42;
+      if(!L.length){w=line('بلا أخطاء',x,y,z*1.3,700,F,p.o.c||main,400*s);h=z*1.6}
+      else{const top=y-L.length*gap/2;w=line(fill(rawText(p,e),e),x,top,z,400,F,soft,400*s);L.forEach(([n,q],i)=>w=Math.max(w,line(n+': '+q,x,top+(i+1)*gap,z,500,F,c,400*s)));h=(L.length+1)*gap}}
+    boxes[id]=[x-w/2-14,cy-h/2-6,w+28,h+12];
+  }
+  return boxes;
+}
+const loaded=new Set();
+async function loadFonts(d){const need=[...new Set(['plex','naskh',...order(d).map(i=>spec(d,i).F)])].filter(f=>!loaded.has(f));if(!need.length)return;
+  try{await Promise.race([Promise.all(need.flatMap(f=>['400','700'].map(w=>document.fonts.load(`${w} 40px ${FONTS[f]?.[1]||U}`,'شهادة 100')))),new Promise(r=>setTimeout(r,4000))])}catch{}need.forEach(f=>loaded.add(f))}
+async function drawCert(e){const d=design();await Promise.all([loadFonts(d),syncLogo()]);const cv=document.createElement('canvas');cv.width=W;cv.height=H;renderCert(cv.getContext('2d'),e,d);return cv}
+
+/* ---- certificate designer ---- */
+let des=design(),sel='title',pvFail=false,boxes={},drag=null,raf=0;const hist=[];
+const sample=()=>({name:'اسم الطالب',form:'1',at:Date.now(),done:true,grade:pvFail?'راسب':'ممتاز',errs:Array.from({length:pvFail?25:3},(_,i)=>({q:0,n:i%3?'تشكيل':'حركات',v:1}))});
+function paintCv(){cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{const g=$('cv').getContext('2d');boxes=renderCert(g,sample(),des);
+  const b=boxes[sel];if(b){g.setLineDash([14,9]);g.lineWidth=4;g.strokeStyle='#e0218a';g.strokeRect(...b);g.setLineDash([]);if(drag?.mid){g.fillStyle='#e0218a';g.fillRect(W/2-1,0,2,H)}}})}
+async function refreshCv(){paintCv();await Promise.all([loadFonts(des),syncLogo()]);paintCv()}
+function commit(f){hist.push(JSON.stringify([conf().cert||null,conf().place,conf().phrase]));if(hist.length>60)hist.shift();f?.();const v=JSON.parse(JSON.stringify(des));saveConf(c=>c.cert=v);renderDesign(true)}
+const ov=()=>des.els[sel]||(des.els[sel]={});
+function renderDesign(force){
+  if(view!=='design')return;
+  if(!force&&(drag||$('v-design').contains(document.activeElement)&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)))return;
+  des=JSON.parse(JSON.stringify(design()));if(!order(des).includes(sel))sel='title';
+  const p=spec(des,sel),e=sample(),K=certCols(des);
+  $('elSel').innerHTML=opts(order(des).filter(i=>i!=='logo'||D.conf.logo).map(i=>[i,EL[i]?EL[i].l:'نص: '+(des.els[i].t||'').slice(0,24)]),sel);
+  const noText=['line','img'].includes(p.k);$('elTBox').hidden=noText;$('elT').value=noText?'':rawText(p,e);
+  $('elHint').textContent=noText?'':sel==='name'?'{الطالب} تتبدل باسم الطالب تلقائيًا.':p.k?'هذا عنوان العنصر. القيمة نفسها تُكتب تلقائيًا.':'يمكنك استعمال: {الطالب} {العلامة} {التقدير} {النموذج} {التاريخ}، وتتبدل تلقائيًا.';
+  $('elS').value=p.s;$('elF').innerHTML=opts(Object.entries(FONTS).map(([k,v])=>[k,v[0]]),p.F);$('elF').disabled=noText;
+  $('elC').value=p.o.c||(sel==='seal'?K.main:p.c==='accent'?K.accent:p.c==='main'?legible(K.main,K.paper,4.5):K.ink);$('elC').disabled=p.k==='img';
+  $('elV').checked=!p.hide;$('elDel').hidden=!!EL[sel]&&sel!=='logo';
+  for(const k of['main','accent','paper','ink'])$('k-'+k).value=K[k];
+  $('pvOk').setAttribute('aria-pressed',!pvFail);$('pvNo').setAttribute('aria-pressed',pvFail);$('pvOk').className=pvFail?'':'go';$('pvNo').className=pvFail?'go':'';$('dUndo').disabled=!hist.length;
+  $('tpls').innerHTML=Object.entries(TPL).map(([k,n])=>`<button data-tpl="${k}" aria-pressed="${k===des.tpl}"><canvas width="351" height="248"></canvas>${n}</button>`).join('');
+  [...$('tpls').children].forEach(b=>{const g=b.firstChild.getContext('2d');g.scale(.2,.2);const t=b.dataset.tpl,c=certCols({tpl:t,colors:des.colors});paintBack(g,t,c);
+    const x=t==='band'?690:W/2;g.fillStyle=legible(c.main,c.paper,4.5);g.fillRect(x-260,200,520,70);g.fillStyle=c.ink;g.fillRect(x-330,410,660,56);g.fillRect(x-420,600,840,26)});
+  $('v-design').querySelectorAll('button,input,select,textarea').forEach(x=>{if(!mode.conf)x.disabled=true;else if(!['elF','elC','dUndo'].includes(x.id))x.disabled=false});
+  refreshCv();
+}
+const at=ev=>{const r=$('cv').getBoundingClientRect();return[(ev.clientX-r.left)*W/r.width,(ev.clientY-r.top)*H/r.height]};
+$('cv').onpointerdown=ev=>{if(!mode.conf)return;const[x,y]=at(ev),pad=ev.pointerType==='touch'?26:6;
+  const hit=Object.entries(boxes).filter(([,b])=>x>b[0]-pad&&x<b[0]+b[2]+pad&&y>b[1]-pad&&y<b[1]+b[3]+pad).sort((a,b)=>Math.hypot(x-a[1][0]-a[1][2]/2,(y-a[1][1]-a[1][3]/2)*3)-Math.hypot(x-b[1][0]-b[1][2]/2,(y-b[1][1]-b[1][3]/2)*3))[0];
+  if(!hit)return;document.activeElement?.blur();sel=hit[0];renderDesign(true);const p=spec(des,sel);drag={x,y,ox:p.x,oy:p.y,moved:false};$('cv').setPointerCapture(ev.pointerId)};
+$('cv').onpointermove=ev=>{if(!drag)return;const[x,y]=at(ev);if(!drag.moved&&Math.hypot(x-drag.x,y-drag.y)<10)return;drag.moved=true;
+  let nx=drag.ox+x-drag.x;drag.mid=Math.abs(nx-W/2)<14;if(drag.mid)nx=W/2;const o=ov();o.x=Math.round(Math.max(20,Math.min(W-20,nx)));o.y=Math.round(Math.max(20,Math.min(H-20,drag.oy+y-drag.y)));paintCv()};
+$('cv').onpointerup=$('cv').onpointercancel=()=>{const d=drag;drag=null;if(d?.moved)commit();else if(d)paintCv()};
+$('cv').onkeydown=ev=>{const m={ArrowRight:[8,0],ArrowLeft:[-8,0],ArrowUp:[0,-8],ArrowDown:[0,8]}[ev.key];if(!m||!mode.conf)return;ev.preventDefault();const p=spec(des,sel);commit(()=>Object.assign(ov(),{x:p.x+m[0],y:p.y+m[1]}))};
+const elEdit=t=>{const o=ov(),v=t.value;
+  if(t.id==='elS')o.s=+v;if(t.id==='elF')o.F=v;if(t.id==='elC')o.c=v;if(t.id==='elV'){if(t.checked)delete o.h;else o.h=1}
+  if(t.id==='elT'&&!['place','phrase'].includes(sel)||t.id==='elT'&&sel==='phrase'&&pvFail)o[pvFail?'f':'t']=v;
+  if(/^k-/.test(t.id))des.colors={...(des.colors||{}),[t.id.slice(2)]:v}};
+$('v-design').addEventListener('input',ev=>{if(/^(el[SCT]$|k-)/.test(ev.target.id)){elEdit(ev.target);paintCv()}});
+$('v-design').addEventListener('change',async ev=>{const t=ev.target;
+  if(t.id==='elSel'){sel=t.value;return renderDesign(true)}
+  if(t.id==='logo'){const f=t.files[0];if(!f)return;try{const u=URL.createObjectURL(f),i=new Image();i.src=u;await i.decode();URL.revokeObjectURL(u);
+      let src='';for(const z of[360,240,150]){const c=document.createElement('canvas'),q=Math.min(1,z/Math.max(i.width,i.height));c.width=Math.max(1,i.width*q);c.height=Math.max(1,i.height*q);c.getContext('2d').drawImage(i,0,0,c.width,c.height);src=c.toDataURL('image/png');if(src.length<150000)break}
+      put('conf','logo',{src});t.value='';sel='logo';commit(()=>{if(des.els.logo)delete des.els.logo.h})}catch(e){console.error(e);toast('تعذّر فتح الصورة')}return}
+  if(/^(el[SFCTV]$|k-)/.test(t.id)){
+    if(t.id==='elT'&&sel==='place'){commit();saveConf(c=>c.place=t.value.trim());return renderAll()}
+    if(t.id==='elT'&&sel==='phrase'&&!pvFail){const v=t.value.trim();commit();saveConf(c=>c.phrase=v);return renderAll()}
+    commit(()=>elEdit(t))}
+});
+$('v-design').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const i=b.id;
+  if(b.dataset.tpl)commit(()=>{des.tpl=b.dataset.tpl;for(const k in des.els)if(EL[k]){delete des.els[k].x;delete des.els[k].y}});
+  if(i==='pvOk'||i==='pvNo'){pvFail=i==='pvNo';renderDesign(true)}
+  if(i==='dUndo'&&hist.length){const[c0,pl,ph]=JSON.parse(hist.pop());saveConf(c=>{c.cert=c0;c.place=pl;c.phrase=ph});renderDesign(true);renderSetup(true)}
+  if(i==='elMid')commit(()=>{ov().x=des.tpl==='band'?690:W/2});
+  if(i==='elReset')commit(()=>{if(EL[sel])delete des.els[sel];else des.els[sel]={t:des.els[sel].t}});
+  if(i==='elDel'){if(sel==='logo')put('conf','logo',null);commit(()=>{delete des.els[sel];sel='title'})}
+  if(i==='addText'){const id='x'+uid();commit(()=>{des.els[id]={t:'اكتب النص هنا',x:des.tpl==='band'?690:W/2,y:985};sel=id});$('elT').focus();$('elT').select()}
+  if(i==='kReset')commit(()=>des.colors=null);
+  if(i==='dReset'){commit(()=>{des={tpl:'tiles',colors:null,els:{}}});toast('رجعت الشهادة للأصل',['تراجع',()=>$('dUndo').click()])}
+});
+$('toDesign').onclick=()=>{$('cert').close();location.hash='design'};
 let certCv=null,dl=null;
 async function openCert(id){
   const e=D.exams[id];if(!e)return;certId=id;
   const ph=phraseOf(e);$('cPh').innerHTML=opts([...new Set([ph,conf().phrase||PH[0],...PH,PHF])].map(x=>[x,x]),ph);
   certCv=await drawCert(e);$('certImg').src=certCv.toDataURL('image/png');
-  $('certImg').alt=`شهادة ${nameOf(e)}: ${score(e)} من 100، ${gr(e)}`;
+  $('certImg').alt=`شهادة ${nameOf(e)}: ${score(e)} من 100، ${tx(gr(e))}`;
   dl=window.claude?.use?await Promise.race([claude.use('downloads'),new Promise(r=>setTimeout(r,2500))]):null;
   const ok=dl||!window.claude?.use;$('save').hidden=!ok;
   $('certNote').textContent=ok?'تُحفظ الشهادة صورةً جاهزة للطباعة على ورق A4 بالعرض.':'لحفظ الشهادة، اضغط مطولًا على الصورة أو انقر عليها بالزر الأيمن ثم احفظها.';
@@ -596,7 +825,7 @@ $('rows').onclick=ev=>{
   if(b.dataset.t){const t=conf().types.find(x=>x.id===b.dataset.t);cur.errs.push({q:+b.dataset.q,t:t.id,n:t.n,v:t.v});patch(+b.dataset.q)}
   else{const [e]=cur.errs.splice(+b.dataset.rm,1);patch(e.q)}
 };
-$('editWords').onclick=()=>{fKey=cur.form;history.replaceState(null,'','#setup');show('setup');$('wordsH').scrollIntoView()};
+$('editWords').onclick=()=>{fKey=cur.form;grp='words';history.replaceState(null,'','#setup');show('setup');$('wordsH').scrollIntoView()};
 $('undo').onclick=()=>{const e=cur.errs.pop();if(e)patch(e.q)};
 const askStudent=()=>{$('oneName').value='';$('stuDlg').showModal()};
 $('stu').onchange=ev=>{const v=ev.target.value;if(v==='+'){ev.target.value=cur.sid;return askStudent()}swap(c=>c.sid=v)};
@@ -616,24 +845,28 @@ $('list').onclick=ev=>{const d=ev.target.closest('button')?.dataset;if(!d)return
   if(d.open){if(cur.errs.length&&cur.id!==d.open)keep();cur=JSON.parse(JSON.stringify(D.exams[d.open]));location.hash='exam';show('exam')}
   if(d.drop){const e=D.exams[d.drop];put('exams',d.drop,null);if(cur.id===d.drop)cur=fresh(cur.form);renderResults();toast('حُذفت النتيجة',['تراجع',()=>{put('exams',e.id,e);renderResults()}])}};
 const saveConf=f=>{const c=JSON.parse(JSON.stringify(conf()));f(c);put('conf','main',c)};
-$('v-setup').addEventListener('change',ev=>{const t=ev.target,d=t.dataset,v=t.value.trim();
+for(const sec of['v-setup','v-design'])$(sec).addEventListener('change',ev=>{const t=ev.target,d=t.dataset,v=t.value.trim();
   if(d.tn||d.tv){const id=d.tn||d.tv,num=r2(parseFloat(v));if(d.tn?!v:!(num>0&&num<=100)){toast(d.tn?'اكتب اسم الخطأ':'اكتب رقمًا أكبر من صفر');return renderSetup(true)}
     saveConf(c=>{const x=c.types.find(x=>x.id===id);if(d.tn)x.n=v;else x.v=num;if(!cur.done)cur.errs.forEach(e=>{if(e.t===id){e.n=x.n;e.v=x.v}})});if(!cur.done)keep()}
   else if(/^b\d$/.test(t.id)){const b=[0,1,2].map(i=>parseFloat($('b'+i).value));
     if(!(b[0]<=100&&b[0]>b[1]&&b[1]>=b[2]&&b[2]>=0)){toast('يجب أن تكون الحدود مرتبة من الأعلى إلى الأدنى');return renderSetup(true)}saveConf(c=>c.bands=b)}
-  else if(t.id==='phSel'){if(v==='+'){$('phBox').hidden=false;$('phrase').focus()}else{saveConf(c=>c.phrase=v);$('phBox').hidden=true}}
-  else if(t.id==='phrase'){if(v)saveConf(c=>c.phrase=v)}
-  else if(/^c-/.test(t.id)){saveConf(c=>c.colors=pick());paint(conf().colors);renderSetup(true)}
-  else if(t.id==='place'||t.id==='teacher')saveConf(c=>c[t.id]=v);
+  else if(t.id==='phSel'){if(v==='+'){$('phBox').hidden=false;$('phrase').focus()}else{saveConf(c=>c.phrase=v);$('phBox').hidden=true;renderDesign(true)}}
+  else if(t.id==='phrase'){if(v){saveConf(c=>c.phrase=v);renderDesign(true)}}
+  else if(/^l-/.test(t.id)){const l=pickLook();saveConf(c=>c.look=l);paintLook()}
+  else if(d.lt){saveConf(c=>{const l=c.look||(c.look={});l.t={...(l.t||{})};if(v&&v!==TX[d.lt])l.t[d.lt]=v;else delete l.t[d.lt]});t.value=tx(d.lt);paintLook();renderScore()}
+  else if(/^c-/.test(t.id)){saveConf(c=>c.colors=pick());paint(conf().colors);paintLook();renderSetup(true)}
+  else if(t.id==='place'||t.id==='teacher'){saveConf(c=>c[t.id]=v);renderDesign(true)}
   else if(d.sn){if(v)put('students',d.sn,{n:v});else renderSetup(true)}
   else if(t.id==='fSel'){fKey=t.value;renderSetup(true)}
   else if(d.fr){const rows=JSON.parse(JSON.stringify(rowsOf(fKey)));rows[d.fr]=v.split('|').map(s=>s.trim()).filter(Boolean);
     put('forms',fKey,{rows:rows.map(r=>r)});$('fReset').disabled=false;toast('حُفظت كلمات السؤال '+(+d.fr+1))}
 });
 const pick=()=>Object.fromEntries(Object.keys(C0).map(x=>[x,$('c-'+x).value]));
-$('v-setup').addEventListener('input',ev=>{if(/^c-/.test(ev.target.id))paint(pick())});
+$('v-setup').addEventListener('input',ev=>{if(/^c-/.test(ev.target.id))paint(pick());if(/^l-/.test(ev.target.id))paintLook(pickLook())});
 $('v-setup').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const d=b.dataset;
-  if(d.pal||b.id==='cReset'){const v=d.pal>0?{...PAL[d.pal][1]}:null;saveConf(c=>c.colors=v);paint(v);renderSetup(true)}
+  if(d.g)showGrp(d.g);
+  if(b.id==='lReset'){const o=conf();saveConf(c=>{c.look=null;c.colors=null});renderAll();renderSetup(true);toast('رجع شكل الموقع للأصل',['تراجع',()=>{saveConf(c=>{c.look=o.look;c.colors=o.colors});renderAll();renderSetup(true)}])}
+  if(d.pal||b.id==='cReset'){const v=d.pal>0?{...PAL[d.pal][1]}:null;saveConf(c=>c.colors=v);paint(v);paintLook();renderSetup(true)}
   if(b.id==='addType'){const id=uid();saveConf(c=>c.types.push({id,n:'خطأ جديد',v:1}));renderSetup(true);$('tn-'+id).select()}
   if(d.td){const old=conf().types;saveConf(c=>c.types=c.types.filter(x=>x.id!==d.td));renderSetup(true);toast('حُذف النوع',['تراجع',()=>{saveConf(c=>c.types=old);renderSetup(true)}])}
   if(b.id==='addStu'){const a=$('names').value.split(/[\n،,]+/).map(s=>s.trim()).filter(Boolean);if(!a.length)return $('names').focus();
