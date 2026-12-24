@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>اختبارات الرشيدي</title>
-<meta name="claude:search" content="Arabic scoring sheet for oral reading tests based on Al-Qaida Ar-Rashidiya. The examiner picks a student and one of 20 forms, taps red minus buttons beside each of the ten lines to deduct marks by mistake type, and watches a live score out of 100. It keeps results, lets mistake types and grade bands be edited, and makes a downloadable certificate, with a designer for its template, texts, fonts, colours, logo and layout. Each word sits in its own box. Fonts, colours, box shapes, layout and button texts can be changed inside the page.">
+<meta name="claude:search" content="Arabic scoring sheet for oral reading tests based on Al-Qaida Ar-Rashidiya. The examiner picks a student and one of 20 forms, or a form they add, taps red minus buttons beside each of the ten lines to deduct marks by mistake type, and watches a live score out of 100. It keeps results, lets mistake types and grade bands be edited, and makes a downloadable certificate, with a designer for its template, texts, fonts, colours, logo and layout. Each word sits in its own box. Fonts, colours, box shapes, layout and button texts can be changed inside the page.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Reem+Kufi:wght@400;700&family=Cairo:wght@400;700&family=Scheherazade+New:wght@500;700&display=swap">
 <style>
@@ -88,8 +88,18 @@ input[type=color]{padding:4px;cursor:pointer}
 .four{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .type{display:grid;grid-template-columns:minmax(0,1fr) 100px auto;gap:8px;align-items:end;margin-bottom:8px}
 .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-#fRows{display:grid;gap:8px}
-#fRows input{height:60px;padding-block:0;font:500 22px/2.4 "Scheherazade New",serif}
+.ed{display:grid;gap:10px}
+.eq{display:grid;grid-template-columns:36px minmax(0,1fr);gap:8px 10px;padding:10px;border:1.5px solid var(--line);border-radius:var(--r,14px);background:var(--field)}
+.eq .num{width:34px;height:34px;margin-top:9px}
+.bx{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bx input{height:52px;padding:0 10px;font:700 24px/2 var(--wf,"Scheherazade New"),"Traditional Arabic",serif;border-radius:calc(var(--r,14px)*.7)}
+.b1{display:flex;max-width:100%;border:1.5px solid color-mix(in srgb,var(--lapis) 38%,var(--field));background:color-mix(in srgb,var(--lapis) 5%,var(--field));border-radius:calc(var(--r,14px)*.7)}
+.b1 input{border:0;background:none;width:auto;field-sizing:content;min-width:64px;max-width:100%;text-align:center}
+.b1 button{border:0;background:none;color:var(--red);padding:0 12px;min-width:40px}
+.nw{display:flex;gap:6px;flex:1 1 230px}
+.nw input{flex:1;border-style:dashed;font:16px var(--uf,"IBM Plex Sans Arabic"),sans-serif}
+.nw input:not(:placeholder-shown){font:700 24px/2 var(--wf,"Scheherazade New"),serif}
+.nw button{min-height:52px}
 .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;align-items:start}
 [data-panel]:not(.cols){max-width:760px}
 
@@ -148,7 +158,7 @@ dialog img{display:block;width:100%;height:auto;margin-bottom:14px;border:1px so
   <div class="acts"><button id="undo">تراجع</button><button id="fin" class="fin">إنهاء</button></div>
  </div></div>
  <ol id="rows" class="wrap"></ol>
- <div class="wrap" style="padding-bottom:90px"><button id="editWords">تعديل كلمات هذا النموذج</button></div>
+ <div class="wrap" style="padding-bottom:90px"><div class="row"><button id="addForm">إضافة نموذج جديد</button><button id="editWords">تعديل كلمات هذا النموذج</button></div></div>
 </main>
 
 <section id="v-results" hidden><div class="wrap">
@@ -224,9 +234,11 @@ dialog img{display:block;width:100%;height:auto;margin-bottom:14px;border:1px so
  <div data-panel="words">
   <div class="set"><h3 id="wordsH">كلمات النماذج</h3>
    <label for="fSel">النموذج<select id="fSel"></select></label>
-   <p class="muted">عدّل أي كلمة في مكانها، ويُحفظ التعديل عندما تخرج من الخانة. افصل بين الكلمات بعلامة |</p>
-   <div id="fRows"></div>
-   <div class="row"><button id="fNew">إضافة نموذج جديد</button><button id="fReset" class="del">استرجاع النص الأصلي</button></div></div>
+   <label for="fName">اسم النموذج<input id="fName" maxlength="40"></label>
+   <p class="muted">اكتب الكلمة أو الجملة ثم اضغط «إضافة»، فتصير في مربع وحدها. لتعديل مربع اضغط على كلمته، ولحذفه اضغط ✕. كل تعديل يُحفظ تلقائيًا.</p>
+   <div id="fRows" class="ed"></div>
+   <div class="row"><button id="qAdd">إضافة سؤال</button><button id="qDel">حذف آخر سؤال</button></div>
+   <div class="row"><button id="fNew" class="go">إضافة نموذج جديد</button><button id="fReset" class="del">استرجاع النص الأصلي</button></div></div>
  </div>
  <p class="muted" id="status"></p>
 </div></section>
@@ -234,6 +246,12 @@ dialog img{display:block;width:100%;height:auto;margin-bottom:14px;border:1px so
 <dialog id="stuDlg" aria-label="إضافة طالب"><form id="stuForm" style="display:grid;gap:14px"><h3>إضافة طالب</h3>
  <label for="oneName">اسم الطالب<input id="oneName" autocomplete="off"></label>
  <div class="row"><button class="go">إضافة</button><button type="button" data-close>إلغاء</button></div></form></dialog>
+<dialog id="formDlg" aria-label="إضافة نموذج"><form id="formForm" style="display:grid;gap:14px"><h3>إضافة نموذج</h3>
+ <div class="four"><label for="nfName">اسم النموذج<input id="nfName" maxlength="40" autocomplete="off"></label><label for="nfFrom">ابدأ من<select id="nfFrom"></select></label></div>
+ <p class="muted">اكتب الكلمة أو الجملة ثم اضغط «إضافة»، فتصير في مربع وحدها.</p>
+ <div id="nfRows" class="ed"></div>
+ <div class="row"><button type="button" id="nfAdd">إضافة سؤال</button></div>
+ <div class="row"><button class="go">حفظ النموذج</button><button type="button" data-close>إلغاء</button></div></form></dialog>
 <dialog id="cert" aria-label="شهادة الطالب"><img id="certImg" alt=""><label for="cPh" style="margin-bottom:14px">العبارة على هذه الشهادة<select id="cPh"></select></label><div class="row">
  <button id="save" class="go">تنزيل الشهادة</button><button id="next">اختبار جديد</button><button id="toDesign">تعديل التصميم</button><button data-close>إغلاق</button></div>
  <p class="muted" id="certNote" style="margin-top:10px"></p></dialog>
@@ -536,11 +554,13 @@ const score=e=>Math.max(0,r2(100-e.errs.reduce((a,x)=>a+x.v,0)));
 const gradeOf=p=>{const b=conf().bands;return p<b[2]?'راسب':p>b[0]?'ممتاز':p>b[1]?'جيد جدًا':'جيد'};
 const gr=e=>e.done&&e.grade||gradeOf(score(e));
 const rowsOf=k=>D.forms[k]?.rows||FORMS[k-1]||[];
+const fname=k=>D.forms[k]?.n||'النموذج '+k,flabel=e=>e.fn||fname(e.form);
 const formKeys=()=>[...new Set([...FORMS.map((_,i)=>String(i+1)),...Object.keys(D.forms)])].sort((a,b)=>a-b);
 const nameOf=e=>D.students[e.sid]?.n||e.name||'بدون اسم';
 const dateOf=t=>{const d=new Date(t),p=n=>String(n).padStart(2,'0');return d.getFullYear()+'/'+p(d.getMonth()+1)+'/'+p(d.getDate())};
 function keep(){
   if(cur.sid)cur.name=nameOf(cur);
+  cur.fn=fname(cur.form);
   if(cur.done){cur.grade=gradeOf(score(cur))}
   if(cur.errs.length||cur.done||D.exams[cur.id])put('exams',cur.id,JSON.parse(JSON.stringify(cur)));
 }
@@ -576,7 +596,7 @@ function renderScore(){
 }
 function renderExam(){
   $('stu').innerHTML=opts([['','اختر الطالب'],...studs().map(([i,s])=>[i,s.n]),...(cur.sid&&!D.students[cur.sid]?[[cur.sid,nameOf(cur)]]:[]),['+','إضافة طالب…']],cur.sid);
-  $('form').innerHTML=opts(formKeys().map(k=>[k,'النموذج '+k]),cur.form);
+  $('form').innerHTML=opts([...formKeys().map(k=>[k,fname(k)]),...(formKeys().includes(cur.form)?[]:[[cur.form,flabel(cur)]]),['+','إضافة نموذج…']],cur.form);
   $('rows').innerHTML=rowsOf(cur.form).map((_,q)=>`<li class="q">${rowHTML(q)}</li>`).join('');
   renderScore();
 }
@@ -586,7 +606,7 @@ function renderResults(){
   const f=$('filter').value;
   $('filter').innerHTML=opts([['','كل الطلاب'],...studs().map(([i,s])=>[i,s.n])],f);
   const a=Object.values(D.exams).filter(e=>!f||e.sid===f).sort((x,y)=>y.at-x.at);
-  $('list').innerHTML=a.map(e=>`<li><div><b>${esc(nameOf(e))}</b><div class="muted">النموذج ${esc(e.form)}، <bdi>${dateOf(e.at)}</bdi>، عدد الأخطاء ${e.errs.length}</div></div>
+  $('list').innerHTML=a.map(e=>`<li><div><b>${esc(nameOf(e))}</b><div class="muted">${esc(flabel(e))}، <bdi>${dateOf(e.at)}</bdi>، عدد الأخطاء ${e.errs.length}</div></div>
    <div><span class="pt">${score(e)}</span> ${e.done?esc(tx(gr(e))):'غير مكتمل'}</div>
    <div class="row">${e.done?`<button data-cert="${esc(e.id)}" class="go">الشهادة</button><button data-open="${esc(e.id)}">تعديل</button>`:`<button data-open="${esc(e.id)}" class="go">متابعة</button>`}<button data-drop="${esc(e.id)}" class="del">حذف</button></div></li>`).join('')
    ||'<li><p>لا توجد نتائج بعد. اختبر طالبًا ثم اضغط «إنهاء» لتظهر نتيجته هنا.</p></li>';
@@ -612,8 +632,8 @@ function renderSetup(force){
   $('phBox').hidden=!own;$('phrase').value=own?c.phrase:'';
   for(const i of['b0','b1','b2','place','teacher','addType','phSel','phrase','cReset',...Object.keys(C0).map(x=>'c-'+x)])$(i).disabled=!mode.conf;
   $('students').innerHTML=studs().map(([i,s])=>`<div class="type" style="grid-template-columns:minmax(0,1fr) auto"><input id="s-${esc(i)}" data-sn="${esc(i)}" aria-label="اسم الطالب" value="${esc(s.n)}"><button data-sd="${esc(i)}" class="del">حذف</button></div>`).join('')||'<p class="muted">لم تُضف أي طالب بعد.</p>';
-  $('fSel').innerHTML=opts(formKeys().map(k=>[k,'النموذج '+k]),fKey);
-  $('fRows').innerHTML=rowsOf(fKey).map((r,q)=>`<input id="fr-${q}" data-fr="${q}" ${mode.conf?'':'disabled'} aria-label="سؤال ${q+1}" value="${esc(r.join(' | '))}">`).join('');
+  $('fSel').innerHTML=opts(formKeys().map(k=>[k,fname(k)]),fKey);$('fName').value=fname(fKey);
+  boxEd($('fRows'),rowsOf(fKey),saveRows);
   $('fReset').textContent=FORMS[fKey-1]?'استرجاع النص الأصلي':'حذف هذا النموذج';$('fReset').disabled=!D.forms[fKey];
 }
 function renderAll(){
@@ -661,7 +681,7 @@ const rawText=(sp,e)=>{const fail=isFail(e),o=sp.o;
   if(sp.id==='place')return conf().place;
   if(sp.id==='phrase')return e.phrase||(fail?o.f??PHF:conf().phrase||PH[0]);
   return fail?o.f??sp.f??o.t??sp.t??'':o.t??sp.t??''};
-const fill=(t,e)=>String(t).replace(/\{(الطالب|العلامة|التقدير|النموذج|التاريخ)\}/g,(_,k)=>({'الطالب':nameOf(e),'العلامة':score(e),'التقدير':tx(gr(e)),'النموذج':e.form,'التاريخ':dateOf(e.at)})[k]);
+const fill=(t,e)=>String(t).replace(/\{(الطالب|العلامة|التقدير|النموذج|التاريخ)\}/g,(_,k)=>({'الطالب':nameOf(e),'العلامة':score(e),'التقدير':tx(gr(e)),'النموذج':flabel(e).replace(/^النموذج\s+/,''),'التاريخ':dateOf(e.at)})[k]);
 const phraseOf=e=>rawText(spec(design(),'phrase'),e);
 let logoImg=null,logoSrc='';
 async function syncLogo(){const v=D.conf.logo?.src||'';if(v===logoSrc)return;logoSrc=v;logoImg=null;
@@ -829,7 +849,37 @@ $('editWords').onclick=()=>{fKey=cur.form;grp='words';history.replaceState(null,
 $('undo').onclick=()=>{const e=cur.errs.pop();if(e)patch(e.q)};
 const askStudent=()=>{$('oneName').value='';$('stuDlg').showModal()};
 $('stu').onchange=ev=>{const v=ev.target.value;if(v==='+'){ev.target.value=cur.sid;return askStudent()}swap(c=>c.sid=v)};
-$('form').onchange=ev=>{const v=ev.target.value;swap(c=>c.form=v)};
+$('form').onchange=ev=>{const v=ev.target.value;if(v==='+'){ev.target.value=cur.form;return newForm()}swap(c=>c.form=v)};
+/* box editor: every word or sentence is one box */
+const b1=(w,i)=>`<span class="b1"><input value="${esc(w)}" size="${Math.max(3,w.replace(/[\u064b-\u0652]/g,'').length)}" data-i="${i}" aria-label="مربع ${i+1}"><button type="button" data-x="${i}" aria-label="حذف ${esc(w)}">✕</button></span>`;
+const eq=(row,q)=>`<div class="eq" data-q="${q}"><span class="num">${q+1}</span><div class="bx">${row.map(b1).join('')}<span class="nw"><input data-new enterkeyhint="done" autocomplete="off" placeholder="كلمة أو جملة" aria-label="إضافة إلى السؤال ${q+1}"><button type="button" data-plus>إضافة</button></span></div></div>`;
+function boxEd(h,rows,save){
+  h.ed={rows:JSON.parse(JSON.stringify(rows)),save};h.innerHTML=h.ed.rows.map(eq).join('');
+  if(h.ready)return;h.ready=true;
+  const put1=(q,focus)=>{const c=h.querySelector(`[data-q="${q}"]`),n=c.querySelector('[data-new]'),v=n.value.trim();if(!v)return false;n.value='';h.ed.rows[q].push(v);redraw(q);h.ed.save(h.ed.rows,q);if(focus)n.focus();return true};
+  const redraw=q=>{const c=h.querySelector(`[data-q="${q}"] .bx`);c.querySelectorAll('.b1').forEach(x=>x.remove());c.insertAdjacentHTML('afterbegin',h.ed.rows[q].map(b1).join(''))};
+  h.flush=()=>h.querySelectorAll('[data-new]').forEach((n,q)=>put1(q));
+  const Q=t=>+t.closest('[data-q]').dataset.q;
+  h.addEventListener('click',ev=>{const t=ev.target.closest('button');if(!t)return;const q=Q(t);
+    if('plus' in t.dataset){if(!put1(q,true))h.querySelector(`[data-q="${q}"] [data-new]`).focus()}
+    if(t.dataset.x){h.ed.rows[q].splice(+t.dataset.x,1);redraw(q);h.ed.save(h.ed.rows,q)}});
+  h.addEventListener('keydown',ev=>{if(ev.key!=='Enter'||ev.isComposing||ev.target.tagName!=='INPUT')return;ev.preventDefault();if('new' in ev.target.dataset)put1(Q(ev.target),true);else ev.target.blur()});
+  h.addEventListener('change',ev=>{const t=ev.target;if(!t.dataset.i)return;const q=Q(t),v=t.value.trim();if(v)h.ed.rows[q][t.dataset.i]=v;else{h.ed.rows[q].splice(+t.dataset.i,1);setTimeout(()=>redraw(q),180)}h.ed.save(h.ed.rows,q)});
+  h.addEventListener('focusout',ev=>{const n=ev.target;if('new' in n.dataset&&n.value.trim())setTimeout(()=>{if(n.isConnected&&document.activeElement!==n)put1(Q(n))},200)});
+}
+const saveRows=rows=>{put('forms',fKey,{...D.forms[fKey],rows:JSON.parse(JSON.stringify(rows))});$('fReset').disabled=false};
+const nextKey=()=>String(Math.max(...formKeys().map(Number))+1);
+function newForm(){
+  if(!mode.conf)return toast('انتظر حتى تصل بياناتك المحفوظة');
+  $('nfName').value='النموذج '+nextKey();$('nfFrom').innerHTML=opts([['','نموذج فارغ'],...formKeys().map(k=>[k,'نسخة من '+fname(k)])],'');boxEd($('nfRows'),[[]],()=>{});$('formDlg').showModal();$('nfRows').querySelector('[data-new]').focus();
+}
+$('addForm').onclick=newForm;
+$('nfAdd').onclick=()=>{const h=$('nfRows');h.flush();boxEd(h,[...h.ed.rows,[]],()=>{});const n=h.lastElementChild.querySelector('[data-new]');n.focus();n.scrollIntoView({block:'center'})};
+$('nfFrom').onchange=ev=>boxEd($('nfRows'),ev.target.value?rowsOf(ev.target.value):[[]],()=>{});
+$('formForm').onsubmit=ev=>{ev.preventDefault();$('nfRows').flush();const rows=$('nfRows').ed.rows.filter(l=>l.length);if(!rows.length){toast('أضف كلمة واحدة على الأقل');return $('nfRows').querySelector('[data-new]').focus()}
+  const k=nextKey(),n=$('nfName').value.trim(),f={rows};if(n&&n!=='النموذج '+k)f.n=n;put('forms',k,f);$('formDlg').close();
+  if(view==='exam')swap(c=>{c.form=k});else{fKey=k;grp='words';renderSetup(true)}
+  if($('toast').hidden)toast('أُضيف '+fname(k)+'، وعدد أسئلته '+rows.length)};
 $('fin').onclick=()=>{
   if(!cur.sid){if(studs().length){toast('اختر اسم الطالب أولًا');$('stu').focus()}else askStudent();return}
   if(!cur.done){cur.done=true;cur.at=Date.now()}
@@ -857,9 +907,8 @@ for(const sec of['v-setup','v-design'])$(sec).addEventListener('change',ev=>{con
   else if(/^c-/.test(t.id)){saveConf(c=>c.colors=pick());paint(conf().colors);paintLook();renderSetup(true)}
   else if(t.id==='place'||t.id==='teacher'){saveConf(c=>c[t.id]=v);renderDesign(true)}
   else if(d.sn){if(v)put('students',d.sn,{n:v});else renderSetup(true)}
+  else if(t.id==='fName'){const f={rows:rowsOf(fKey),...D.forms[fKey]};if(v&&v!=='النموذج '+fKey)f.n=v;else delete f.n;put('forms',fKey,f);renderSetup(true);toast('حُفظ اسم النموذج')}
   else if(t.id==='fSel'){fKey=t.value;renderSetup(true)}
-  else if(d.fr){const rows=JSON.parse(JSON.stringify(rowsOf(fKey)));rows[d.fr]=v.split('|').map(s=>s.trim()).filter(Boolean);
-    put('forms',fKey,{rows:rows.map(r=>r)});$('fReset').disabled=false;toast('حُفظت كلمات السؤال '+(+d.fr+1))}
 });
 const pick=()=>Object.fromEntries(Object.keys(C0).map(x=>[x,$('c-'+x).value]));
 $('v-setup').addEventListener('input',ev=>{if(/^c-/.test(ev.target.id))paint(pick());if(/^l-/.test(ev.target.id))paintLook(pickLook())});
@@ -872,14 +921,18 @@ $('v-setup').addEventListener('click',ev=>{const b=ev.target.closest('button');i
   if(b.id==='addStu'){const a=$('names').value.split(/[\n،,]+/).map(s=>s.trim()).filter(Boolean);if(!a.length)return $('names').focus();
     a.forEach(n=>put('students',uid(),{n}));$('names').value='';renderSetup(true);toast(a.length===1?'أُضيف الطالب':'أُضيف '+a.length+' من الطلاب')}
   if(d.sd){const s=D.students[d.sd];put('students',d.sd,null);renderSetup(true);toast('حُذف الطالب، ونتائجه باقية',['تراجع',()=>{put('students',d.sd,s);renderSetup(true)}])}
-  if(b.id==='fNew'){fKey=String(Math.max(...formKeys().map(Number))+1);put('forms',fKey,{rows:Array.from({length:10},()=>[])});renderSetup(true);$('fr-0').focus()}
+  if(b.id==='fNew')newForm();
+  if(b.id==='qAdd'){$('fRows').flush();put('forms',fKey,{...D.forms[fKey],rows:[...rowsOf(fKey),[]]});renderSetup(true);$('fRows').lastElementChild.querySelector('[data-new]').focus()}
+  if(b.id==='qDel'){$('fRows').flush();const k=fKey,o=D.forms[k],old=rowsOf(k),q=old.length-1;if(q<1)return toast('يجب أن يبقى سؤال واحد على الأقل');
+    if(cur.form===k&&cur.errs.some(e=>e.q===q))return toast('في الاختبار المفتوح خطأ على هذا السؤال. ألغِ الخطأ أولًا');
+    put('forms',k,{...o,rows:old.slice(0,-1)});renderSetup(true);toast('حُذف السؤال '+(q+1),['تراجع',()=>{put('forms',k,o||null);renderSetup(true)}])}
   if(b.id==='fReset'){const k=fKey,o=D.forms[k];put('forms',k,null);if(!FORMS[k-1]){fKey='1';if(cur.form===k)cur.form='1'}renderSetup(true);toast(FORMS[k-1]?'رجع النص الأصلي':'حُذف النموذج',['تراجع',()=>{put('forms',k,o);fKey=k;renderSetup(true)}])}
 });
 
 /* ---- start ---- */
 const hot=window.claude?.hot;
-hot?.snapshot?.(()=>({cur,view,names:$('names').value}));
-const start=d=>{if(d?.cur){cur=d.cur;resumed=true;$('names').value=d.names||''}show(location.hash.slice(1)||d?.view);connect().catch(e=>{console.error(e);local('تعذّر الاتصال، فالبيانات محفوظة على هذا الجهاز فقط.')})};
+hot?.snapshot?.(()=>({cur,view,names:$('names').value,nf:$('formDlg').open?[$('nfName').value,$('nfRows').ed.rows]:null}));
+const start=d=>{if(d?.cur){cur=d.cur;resumed=true;$('names').value=d.names||''}show(location.hash.slice(1)||d?.view);if(d?.nf){$('nfFrom').innerHTML=opts([['','نموذج فارغ']],'');$('nfName').value=d.nf[0];boxEd($('nfRows'),d.nf[1],()=>{});$('formDlg').showModal()}connect().catch(e=>{console.error(e);local('تعذّر الاتصال، فالبيانات محفوظة على هذا الجهاز فقط.')})};
 hot?.ready?hot.ready(start):start(hot?.data);
 }
 </script>
